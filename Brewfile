@@ -1,4 +1,3 @@
-tap "iamprivacy/waves", trusted: true
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # GitHub command-line tool
@@ -27,8 +26,6 @@ cask "puremac"
 cask "telegram"
 # Open-source code editor
 cask "visual-studio-code"
-# Native desktop app for downloading music from your own TIDAL account
-cask "iamprivacy/waves/waves"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 mas "uBlock Origin Lite", id: 6745342698
