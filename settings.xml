@@ -1,0 +1,555 @@
+<?xml version='1.0' encoding='utf-8'?>
+<settings>
+	<audioConfig current="config 1">
+		<setup name="config 1">
+			<audio soundcard="default" leftChannel="1" rightChannel="2" source="master" />
+		</setup>
+	</audioConfig>
+	<automation>
+		<autoBPMMatch>smart</autoBPMMatch>
+		<autoPitchLock>no</autoPitchLock>
+		<autoGain>auto</autoGain>
+		<autoKey>yes</autoKey>
+		<autoCue>skip silence</autoCue>
+		<smartPlay>no</smartPlay>
+		<smartPlayLimitPitchRange>yes</smartPlayLimitPitchRange>
+		<smartCue>no</smartCue>
+		<smartLoop>yes</smartLoop>
+		<autoBpmStabilizer>yes</autoBpmStabilizer>
+		<autoBpmStabilizerKeepBpmOnExit>yes</autoBpmStabilizerKeepBpmOnExit>
+		<autoBpmStabilizerMaxRange>20.0</autoBpmStabilizerMaxRange>
+		<quantizeLoop>no</quantizeLoop>
+		<quantizeSetCue>no</quantizeSetCue>
+		<quantizeScratch>no</quantizeScratch>
+		<globalQuantize>1 beat</globalQuantize>
+		<smartScratch>no</smartScratch>
+		<cueLoopAutoSync>yes</cueLoopAutoSync>
+		<resetPitchOnLoad>no</resetPitchOnLoad>
+		<resetEqOnLoad>no</resetEqOnLoad>
+		<resetStemsOnLoad>Pads</resetStemsOnLoad>
+		<resetFXOnLoad>no</resetFXOnLoad>
+		<resetKeyOnLoad>yes</resetKeyOnLoad>
+		<resetGainOnLoad>yes</resetGainOnLoad>
+		<autoHeadphones>always</autoHeadphones>
+		<pflOnSelect>yes</pflOnSelect>
+		<keyMatching>standard</keyMatching>
+	</automation>
+	<controls>
+		<playMode>play-pause</playMode>
+		<cueMode>cue</cueMode>
+		<hotcueMode>play</hotcueMode>
+		<updateHotCueOnCueCombo>yes</updateHotCueOnCueCombo>
+		<hotcueSavesLoop>yes</hotcueSavesLoop>
+		<loopBackMode>smart</loopBackMode>
+		<loopAutoMove>yes</loopAutoMove>
+		<loopDefault>4.0</loopDefault>
+		<loopRollDefault>0.250</loopRollDefault>
+		<beatjump>1.0</beatjump>
+		<keepPlayingPastEnd modified="yes">yes</keepPlayingPastEnd>
+		<keepPlayStatusOnLoadSong>no</keepPlayStatusOnLoadSong>
+		<eqMode modified="yes">Frequency</eqMode>
+		<defaultStemsEqMode>EZRemix</defaultStemsEqMode>
+		<eqModeDual>Inner</eqModeDual>
+		<stemsBleedMuteVocal>0.80</stemsBleedMuteVocal>
+		<stemsBleedMuteInstru>0.30</stemsBleedMuteInstru>
+		<stemsBleedOnlyVocal>0.0</stemsBleedOnlyVocal>
+		<stemsBleedOnlyInstru>0.0</stemsBleedOnlyInstru>
+		<stemsSplitLeftRight>no</stemsSplitLeftRight>
+		<vinylMode>yes</vinylMode>
+		<masterTempo>yes</masterTempo>
+		<pitchRange modified="yes">46.0</pitchRange>
+		<autoPitchRange>yes</autoPitchRange>
+		<pitchResetSpeed>1.0</pitchResetSpeed>
+		<faderStart>no</faderStart>
+		<faderStartStop>no</faderStartStop>
+		<crossfaderCurve>Full</crossfaderCurve>
+		<crossfaderDisable modified="yes">yes</crossfaderDisable>
+		<crossfaderCustom />
+		<crossfaderHamster>no</crossfaderHamster>
+		<levelfaderHamster>no</levelfaderHamster>
+		<effects>Flanger,Reverb,Wahwah|Flanger,Reverb,Wahwah||</effects>
+		<fxLists>Default={default}|Full={all}|Legacy={legacy}|Video={allvideo}</fxLists>
+		<fxListsCurrent>Default</fxListsCurrent>
+		<fxShowLegacyIgnore>no</fxShowLegacyIgnore>
+		<internalPluginLocations />
+		<masterEffects />
+		<mixFx>Echo</mixFx>
+		<pluginBanks>Echo,Flanger,Reverb|Cut,Distortion,Wahwah</pluginBanks>
+		<padsPagesOrder />
+		<padsPagesHidden />
+		<sixteenPadsMode>Auto</sixteenPadsMode>
+		<padsPagesChanged>MXTRCKGO-page12=stems</padsPagesChanged>
+		<padsSkinIndependent>no</padsSkinIndependent>
+		<loopPadPage>0</loopPadPage>
+		<autoSortCues>no</autoSortCues>
+		<autoBpmTransitionLength>4.0</autoBpmTransitionLength>
+	</controls>
+	<skins>
+		<skinWaveformType>shapes</skinWaveformType>
+		<skinOverviewType>auto</skinOverviewType>
+		<skinWaveformScratchType>colors</skinWaveformScratchType>
+		<coloredWaveforms>neutral</coloredWaveforms>
+		<coloredWaveformsDynamicStems>no</coloredWaveformsDynamicStems>
+		<waveUseFrequency>no</waveUseFrequency>
+		<waveGrayOnKill>yes</waveGrayOnKill>
+		<showLyrics modified="yes">no</showLyrics>
+		<lyricsWaveformSize>1.0</lyricsWaveformSize>
+		<getLyrics modified="yes">never</getLyrics>
+		<waveformCenter>Centered</waveformCenter>
+		<skinPlayheadShadow>yes</skinPlayheadShadow>
+		<showGridLines modified="yes">yes</showGridLines>
+		<showBpmChangesAbove>0.0</showBpmChangesAbove>
+		<beatCounterRange>16</beatCounterRange>
+		<rhythmZoom modified="yes">0.378750</rhythmZoom>
+		<scratchZoomVertical>0.250</scratchZoomVertical>
+		<rhythmZoomSaved>0.250</rhythmZoomSaved>
+		<scratchZoomSaved>0.250</scratchZoomSaved>
+		<touchScreenMode>no</touchScreenMode>
+		<multiTouchTwoFingerScroll>no</multiTouchTwoFingerScroll>
+		<onScreenKeyboard>Auto</onScreenKeyboard>
+		<keyboardShowKeymapOverlay>yes</keyboardShowKeymapOverlay>
+		<keyboardKeymapOverlayOnStickyKeys>yes</keyboardKeymapOverlayOnStickyKeys>
+		<skinEmptyButtons>no</skinEmptyButtons>
+		<customButtons />
+		<skin3FxLayout>no</skin3FxLayout>
+		<skin6FxLayout>no</skin6FxLayout>
+		<vuMeter>Power</vuMeter>
+		<clockDisplay>24h</clockDisplay>
+		<dateFormat>yyyy/mm/dd</dateFormat>
+		<cueDisplay>name</cueDisplay>
+		<savedLoopDisplay>name</savedLoopDisplay>
+		<displayTime>left</displayTime>
+		<keyDisplay modified="yes">Harmonic</keyDisplay>
+		<cpuMeter>audio</cpuMeter>
+		<hideSongInfo>no</hideSongInfo>
+		<tooltip>yes</tooltip>
+		<tooltipDelay>500</tooltipDelay>
+		<showCoverForDragDrop modified="yes">no</showCoverForDragDrop>
+		<RPM>33 RPM</RPM>
+		<dialogsColorTheme>automatic</dialogsColorTheme>
+		<cleartype>yes</cleartype>
+		<maximized modified="yes">2</maximized>
+		<skin modified="yes">pro-pure-black-custom:Pro</skin>
+		<skinPosition />
+		<skinWindows>
+			<window name="_mainwindow">
+				<idx0 x="88" y="208" width="2880" height="2108" />
+			</window>
+		</skinWindows>
+		<skinPanels>barcounter, !videomixer, audiomixer, !scratchmixer, !mastermixer, !rightdeck2, rightdeck4, browser</skinPanels>
+		<skinTextzones />
+		<skinSplitState>cover=0.150, sideview=0.812762, folders=0.180, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
+		<skinRacks />
+	</skins>
+	<audio>
+		<audioAutoDetect>yes</audioAutoDetect>
+		<exclusiveAudioAccess>no</exclusiveAudioAccess>
+		<splitHeadphones>no</splitHeadphones>
+		<equalizerInHeadphones>yes</equalizerInHeadphones>
+		<headphonesGain>0.50</headphonesGain>
+		<prelistenOutput>0</prelistenOutput>
+		<boothMicrophone>no</boothMicrophone>
+		<microphoneToMaster>yes</microphoneToMaster>
+		<metronomeVolume>2.0</metronomeVolume>
+		<gainSliderIncludesAutoGain>yes</gainSliderIncludesAutoGain>
+		<faderCurve>0.50</faderCurve>
+		<zeroDB>Default</zeroDB>
+		<rampStartTime>0.0</rampStartTime>
+		<rampStopTime>0.0</rampStopTime>
+		<rampScratchTime>0.10</rampScratchTime>
+		<equalizerFrequencySpread>Default</equalizerFrequencySpread>
+		<equalizerLowFrequency>200</equalizerLowFrequency>
+		<equalizerMidFrequency>1700</equalizerMidFrequency>
+		<equalizerHighFrequency>6500</equalizerHighFrequency>
+		<filterDefaultResonance>Default</filterDefaultResonance>
+		<fxProcessing>Pre-fader</fxProcessing>
+	</audio>
+	<video>
+		<useVideoSkin>yes</useVideoSkin>
+		<videoSkin>for Live:live</videoSkin>
+		<showVideoSkinOnPreview>yes</showVideoSkinOnPreview>
+		<videoLogo>yes</videoLogo>
+		<videoLogoImage />
+		<videoLogoSize>Medium</videoLogoSize>
+		<videoLogoPosition>Right-Top</videoLogoPosition>
+		<videoCrossfader>Smart</videoCrossfader>
+		<videoVolumeLink>no</videoVolumeLink>
+		<videoTransition modified="yes">Satellite</videoTransition>
+		<videoTransitionList>{all}</videoTransitionList>
+		<videoRandomTransition>no</videoRandomTransition>
+		<videoFx modified="yes">Boom</videoFx>
+		<videoAudioOnlyVisualisation>Visuals</videoAudioOnlyVisualisation>
+		<letterBoxing>bars</letterBoxing>
+		<videoFPS>30</videoFPS>
+		<videoMicroFrames>Smart</videoMicroFrames>
+		<videoResampleQuality>Medium</videoResampleQuality>
+		<videoShaderQuality>Auto</videoShaderQuality>
+		<videoUseDXVA>yes</videoUseDXVA>
+		<videoDriver>Apple M5</videoDriver>
+		<videoMaxMemory>0</videoMaxMemory>
+		<videoDelay>0.0</videoDelay>
+		<videoWindowAlwaysOnTop>yes</videoWindowAlwaysOnTop>
+		<videoWindowPosition />
+		<videoCreateLinkOnDrop modified="yes">no</videoCreateLinkOnDrop>
+		<startVideoOnLoad>yes</startVideoOnLoad>
+		<lyricsCensoredWords />
+		<lyricsCensorMatching>Contains</lyricsCensorMatching>
+		<lyricsCensorVideo>yes</lyricsCensorVideo>
+		<lyricsCensorAudio>no</lyricsCensorAudio>
+	</video>
+	<karaoke>
+		<karaokeBackground>Default</karaokeBackground>
+		<karaokeBackgroundMusic>automix</karaokeBackgroundMusic>
+		<karaokeBackgroundImage />
+		<karaokeBackgroundVolume>0.750</karaokeBackgroundVolume>
+		<karaokeVideoSkin>for Karaoke:karaoke</karaokeVideoSkin>
+		<karaokeSkipSilence>yes</karaokeSkipSilence>
+		<karaokeAutoRemovePlayed>yes</karaokeAutoRemovePlayed>
+		<karaokeDualDeck>no</karaokeDualDeck>
+	</karaoke>
+	<controllers>
+		<mixerOrder>3124</mixerOrder>
+		<controllerTakeoverMode>Pickup</controllerTakeoverMode>
+		<controllerTakeoverModePitch>Pickup</controllerTakeoverModePitch>
+		<touchWheelBackspin>yes</touchWheelBackspin>
+		<touchWheelForwardspin>no</touchWheelForwardspin>
+		<touchWheelSpinThreshold>0.80</touchWheelSpinThreshold>
+		<jogSensitivityScratch>1.0</jogSensitivityScratch>
+		<jogSensitivityCue>0.50</jogSensitivityCue>
+		<jogSensitivityBend>0.050</jogSensitivityBend>
+		<jogVibrationProtection>0</jogVibrationProtection>
+		<motorWheelInstantPlay>yes</motorWheelInstantPlay>
+		<motorWheelInstantStop>yes</motorWheelInstantStop>
+		<motorWheelSmoothPercent>75.0</motorWheelSmoothPercent>
+		<motorWheelLockTime>1.0</motorWheelLockTime>
+		<controllerRefreshRate>0</controllerRefreshRate>
+		<controllerWaveFormZoom>3</controllerWaveFormZoom>
+		<disableBuiltInDefinitions>no</disableBuiltInDefinitions>
+		<createMidiLog>no</createMidiLog>
+		<midiLogLevel>Default</midiLogLevel>
+		<showControllersSubDevices>no</showControllersSubDevices>
+		<controllersCustomization>
+			<controller name="SIMPLE_MIDI_0_0" mapper="SIMPLE_MIDI_0_0 - custom mapping" />
+			<controller name="MXTRCKGO" mapper="Numark Mixtrack GO - My Mapping" />
+		</controllersCustomization>
+		<djcButtons />
+		<controllerState />
+		<controllerMenu />
+	</controllers>
+	<timecode>
+		<timecodeMode>smart</timecodeMode>
+		<timecodeType>AutoDetect</timecodeType>
+		<timecodeLeadInTime>0.0</timecodeLeadInTime>
+		<timecodeAntiSkip>3</timecodeAntiSkip>
+		<timecodeNeedleDropSync>yes</timecodeNeedleDropSync>
+		<timecodePitchSliderIgnoreBend>yes</timecodePitchSliderIgnoreBend>
+		<timecodeSilence>0.20</timecodeSilence>
+		<timecodeCalibrationVolume>1.0</timecodeCalibrationVolume>
+		<timecodeCalibrationPhase>0.0</timecodeCalibrationPhase>
+	</timecode>
+	<sampler>
+		<samplerBank>MY BANK</samplerBank>
+		<samplerTriggerMode>on/off</samplerTriggerMode>
+		<samplerDefaultLoopMode>locked</samplerDefaultLoopMode>
+		<samplerForceNbColumns>0</samplerForceNbColumns>
+		<samplerSpanAcrossDecks>no</samplerSpanAcrossDecks>
+		<samplerExportLossless>no</samplerExportLossless>
+		<samplerDontSaveSource>no</samplerDontSaveSource>
+		<samplerRootFolder />
+		<samplerHideDefaultBanks>no</samplerHideDefaultBanks>
+		<samplerHideLegacyBanks>yes</samplerHideLegacyBanks>
+		<samplerOutputDeck>0</samplerOutputDeck>
+		<samplerApplyEffectsOnDeckOutput>no</samplerApplyEffectsOnDeckOutput>
+		<samplerVideoVolumeLink>yes</samplerVideoVolumeLink>
+		<autoSideview>no</autoSideview>
+		<samplerImageSize>small</samplerImageSize>
+		<samplerHeadphones>yes</samplerHeadphones>
+		<samplerShowEffects>no</samplerShowEffects>
+		<samplerShowWaveform>yes</samplerShowWaveform>
+		<samplerIndependentDeckBanks>no</samplerIndependentDeckBanks>
+		<samplerRecordStemsPads>Vocal, Vocal, Vocal, Vocal, HiHat+Kick, HiHat+Kick, HiHat+Kick, HiHat+Kick</samplerRecordStemsPads>
+		<samplerRecordLength>followloop</samplerRecordLength>
+		<shoutoutStyle>shout</shoutoutStyle>
+		<shoutoutVoice>Male</shoutoutVoice>
+		<shoutoutOver>stemswap</shoutoutOver>
+	</sampler>
+	<browser>
+		<fileFormats>mp3,wav,cda,wma,asf,ogg,m4a,aac,aif,aiff,flac,mpc,ape,weba,opus,vdj,vdjcache,vdjedit,vdjsample,mp4,ogm,ogv,avi,mpg,mpeg,wmv,vob,mov,divx,m4v,mkv,flv,webm,vdjcachev,apng</fileFormats>
+		<rootFoldersLocation>LocalMusic=root, OnlineMusic=hidden, Ideas=root, Stems=hidden, MyLists=root, MyMusic=hidden, MyVideos=hidden, Drives=LocalMusic, Desktop=LocalMusic, Crates=LocalMusic, iTunes=hidden, Traktor=hidden, RekordBox=hidden, Sampler=hidden, CDJExport=hidden, CloudDrive=OnlineMusic, IDJPool=OnlineMusic, VJPro=OnlineMusic, Digitrax=OnlineMusic, Sunfly=OnlineMusic, Spotify=OnlineMusic, AppleMusic=OnlineMusic, Deezer=OnlineMusic, Tidal=OnlineMusic, SoundCloud=OnlineMusic, Beatport=OnlineMusic, AIPrompt=hidden, Charts=hidden, GeniusDJ=hidden, AskTheDJ=hidden, History=Ideas, Filters=hidden</rootFoldersLocation>
+		<browserShortcuts />
+		<browserShortcutsIcons />
+		<browserShortcutsCustomIconFile />
+		<browserShortcutsDefaultIcon>-1</browserShortcutsDefaultIcon>
+		<iTunesDatabaseFile>/Users/ellie/Music/iTunes/iTunes Library.xml</iTunesDatabaseFile>
+		<seratoFolder>/Users/ellie/Music/_Serato_</seratoFolder>
+		<traktorFolder />
+		<rekordboxFolder />
+		<importV7Databases>yes</importV7Databases>
+		<ignoreDrives />
+		<readOnly>no</readOnly>
+		<searchInFolder>yes</searchInFolder>
+		<searchInDB>yes</searchInDB>
+		<searchInContentUnlimited>yes</searchInContentUnlimited>
+		<searchInOnlineCatalogs modified="yes">no</searchInOnlineCatalogs>
+		<folderSearch>no</folderSearch>
+		<folderSearchOptions>mylists, localmusic, m3uplaylists, itunes, serato, rekordbox, traktor, spotify, filters, history</folderSearchOptions>
+		<folderSearchAdditionalListFolders />
+		<ContentUnlimitedWhenEmpty>yes</ContentUnlimitedWhenEmpty>
+		<OnlineCatalogsWhenEmpty>yes</OnlineCatalogsWhenEmpty>
+		<ContentUnlimitedCatalogs />
+		<OnlineCatalogs />
+		<onlineCatalogsContentPreference>All</onlineCatalogsContentPreference>
+		<showMusic modified="yes">no</showMusic>
+		<showVideo>no</showVideo>
+		<showKaraoke>no</showKaraoke>
+		<searchFields>7</searchFields>
+		<browserColumns>file=alba(12.35),arti(24.69),albu(11.11),trck(2.83),titl(19.39),leng(9.88),bpm(9.88),key(9.88)|side=titl(40),arti(40),mix(20)|side(rmix)=mix(100)|file(samp)=spla(4),spos(4),titl(88),sedi(4)|file(play)=titl(25),arti(25),mix(20),leng(10),bpm(10),key(10)|file(ai)=titl(20),arti(20),comm(60)|file(ask)=msg(60),from(20),askd(20)</browserColumns>
+		<browserSort>file=Key;Track|file(samp)=Original Sort Order|file(ask)=Original Sort Order</browserSort>
+		<browserGridColumns />
+		<infoviewColumns>alba,titl,arti,mix,year,albu,genr,bpm,key,leng,1see,Xply,play,comm,usr1,usr2</infoviewColumns>
+		<showHorizontalSideList>no</showHorizontalSideList>
+		<lockFolderOrder>no</lockFolderOrder>
+		<keepSortOrder>yes</keepSortOrder>
+		<rememberRecurse>no</rememberRecurse>
+		<browserSearchByFirstLetter>no</browserSearchByFirstLetter>
+		<lastSelectedFolder modified="yes">/Volumes/EllieNVME/music/downloads</lastSelectedFolder>
+		<coverFlow>no</coverFlow>
+		<lastTrackListDate modified="yes">2026/12/06</lastTrackListDate>
+		<historyDelay>45</historyDelay>
+		<writeHistory>yes</writeHistory>
+		<prelistenVisible>yes</prelistenVisible>
+		<prelistenStopOnChange>no</prelistenStopOnChange>
+		<prelistenStartPos>-1.0</prelistenStartPos>
+		<autoSearchDB>yes</autoSearchDB>
+		<showZipKaraoke>yes</showZipKaraoke>
+		<showM3UAsFolders>yes</showM3UAsFolders>
+		<fontSize modified="yes">0.750</fontSize>
+		<browserPadding modified="yes">Medium</browserPadding>
+		<browserBPMDigits>1</browserBPMDigits>
+		<savePlaylist>yes</savePlaylist>
+		<saveUnplayedToSidelist>no</saveUnplayedToSidelist>
+		<removePlayedFromSidelist>no</removePlayedFromSidelist>
+		<browserTextFit>smart</browserTextFit>
+		<tracklistFormat>%author - %titleremix</tracklistFormat>
+		<shellIcons>no</shellIcons>
+		<sideviewShortcuts />
+		<sideViewShortcutsHidden>karaoke, automix, sampler, remixes</sideViewShortcutsHidden>
+		<sideView modified="yes">sidelist</sideView>
+		<gridView>no</gridView>
+		<gridViewMaxColumns>255</gridViewMaxColumns>
+		<triggerPadView>yes</triggerPadView>
+		<sideViewReco>remixes</sideViewReco>
+		<RemixesViewProvider>iDJPool</RemixesViewProvider>
+		<liveFeedbackProviders>Online</liveFeedbackProviders>
+		<logUnsuccessfulSearches>no</logUnsuccessfulSearches>
+		<shazam />
+		<chartsCountry />
+		<filterFolderSplitGenreBySlash>yes</filterFolderSplitGenreBySlash>
+		<browserAutoZoom>no</browserAutoZoom>
+		<browserFontSizeButtons>no</browserFontSizeButtons>
+		<browserPreviousFoldersButton>no</browserPreviousFoldersButton>
+		<browserDaysSongsAreNew>7</browserDaysSongsAreNew>
+		<browserShowSideviewInLists>no</browserShowSideviewInLists>
+		<disableHotplugForNewLists>no</disableHotplugForNewLists>
+		<disableDuplicateForNewLists>no</disableDuplicateForNewLists>
+		<browserAutoExportM3U>no</browserAutoExportM3U>
+		<browserShowLegacyM3UPlaylists>no</browserShowLegacyM3UPlaylists>
+		<browserAutoOpenNewDrive>yes</browserAutoOpenNewDrive>
+		<cdjExportStemsConfig>Acapella=vocals, Instrumental=instru+bass+kick+hihat, Melody=instru+bass, Beat=kick+hihat</cdjExportStemsConfig>
+		<cdjExportStems>Acapella</cdjExportStems>
+		<cdjExportCompatibility>CDJ2000nexus</cdjExportCompatibility>
+		<cdjExportShowAllDrives>no</cdjExportShowAllDrives>
+		<cdjExportAutoSyncCues>Full</cdjExportAutoSyncCues>
+		<cdjExportCuesAsMemoryPoints>no</cdjExportCuesAsMemoryPoints>
+		<quickFilters />
+		<colorRules />
+		<user1FieldName>User 1</user1FieldName>
+		<user2FieldName>User 2</user2FieldName>
+		<favoriteGenres />
+		<favoriteTags1>hit, crowd pleaser, early night, late night, popular, high energy</favoriteTags1>
+		<favoriteTags2>wedding, birthday, kids, bar mitzvah, church, underground</favoriteTags2>
+	</browser>
+	<tags>
+		<getTagsAuto>yes</getTagsAuto>
+		<setTagsAuto>no</setTagsAuto>
+		<coverDownload modified="yes">no</coverDownload>
+		<getTitleFromTags>yes</getTitleFromTags>
+		<getRatingFromTags>no</getRatingFromTags>
+		<getCommentFromTags>yes</getCommentFromTags>
+		<getCuesFromTags>for new files</getCuesFromTags>
+		<getTagFromZip>yes</getTagFromZip>
+		<getRemixWhenParsingFilenames>yes</getRemixWhenParsingFilenames>
+		<useKeyFromTag>no</useKeyFromTag>
+		<cleanTagsInDeckDisplay>yes</cleanTagsInDeckDisplay>
+		<folderTreeDoubleClick>nothing</folderTreeDoubleClick>
+	</tags>
+	<automix>
+		<automixMode>smart</automixMode>
+		<fadeLength>4.0</fadeLength>
+		<automixRepeat>no</automixRepeat>
+		<automixAutoRemovePlayed>no</automixAutoRemovePlayed>
+		<automixDualDeck>no</automixDualDeck>
+		<autoMixBeatMatchOnFade>yes</autoMixBeatMatchOnFade>
+		<automixSkipLength>4.0</automixSkipLength>
+		<automixMaxLength>0</automixMaxLength>
+		<automixDoubleClick>mix now</automixDoubleClick>
+		<automixTempoMode>keep pitch</automixTempoMode>
+	</automix>
+	<internet>
+		<internetProxyURL />
+		<internetProxyPort />
+		<internetProxyUsername />
+		<internetProxyPassword />
+		<internetLogin modified="yes" />
+		<stayLoggedIn>yes</stayLoggedIn>
+		<dontLogin>no</dontLogin>
+		<oneTimeMsg>0</oneTimeMsg>
+		<checkUpdates modified="yes">no</checkUpdates>
+		<earlyAccessUpdates modified="yes">yes</earlyAccessUpdates>
+		<sendHistory modified="yes">no</sendHistory>
+		<sendAnonymousStats modified="yes">no</sendAnonymousStats>
+		<autoRefreshDRM modified="yes">no</autoRefreshDRM>
+		<liveFeedback modified="yes">no</liveFeedback>
+		<liveFeedbackUseBpm modified="yes">no</liveFeedbackUseBpm>
+		<usageStats />
+		<netsearchVideoQuality>hd720</netsearchVideoQuality>
+		<netsearchAudioQuality>high</netsearchAudioQuality>
+		<spotifyAudioQuality>default</spotifyAudioQuality>
+		<spotifySharedPlaylists />
+		<sprftk />
+		<deezerAccessCode />
+		<soundcloudRefreshCode />
+		<tidalRefreshCode />
+		<gdriveRefreshCode />
+		<dropboxRefreshCode />
+		<onedriveRefreshCode />
+		<icloudRefreshCode />
+		<cloudDriveEngine>ask</cloudDriveEngine>
+		<cloudDriveSynchronization>one-way</cloudDriveSynchronization>
+		<cloudDriveFullAccess>no</cloudDriveFullAccess>
+		<cloudDriveSync />
+		<cloudDrivePauseSync>no</cloudDrivePauseSync>
+		<iRemote>no</iRemote>
+		<iRemoteList />
+		<iRemoteDefaultPort>4243</iRemoteDefaultPort>
+		<vdjRemoteDevices />
+		<vdjRemoteIPs />
+		<os2l>auto</os2l>
+		<os2lDirectIp />
+		<os2lBeatOffset>0.0</os2lBeatOffset>
+		<oscPort>0</oscPort>
+		<oscPortBack>0</oscPortBack>
+		<oscInitSubscribe />
+		<askTheDJMonitoring>folder</askTheDJMonitoring>
+		<askTheDJFrequency>5</askTheDJFrequency>
+	</internet>
+	<record>
+		<recordFile />
+		<recordFormat modified="yes">flac</recordFormat>
+		<recordQuality>mid</recordQuality>
+		<recordAutoStart>no</recordAutoStart>
+		<recordWaitForSound>yes</recordWaitForSound>
+		<recordPauseOnSilence>no</recordPauseOnSilence>
+		<recordOverwrite>change filename</recordOverwrite>
+		<recordAutoSplit>no</recordAutoSplit>
+		<recordWriteCueFile>no</recordWriteCueFile>
+		<recordVideoResolution>1280x720</recordVideoResolution>
+		<recordVideoHardwareAcceleration>Automatic</recordVideoHardwareAcceleration>
+		<recordMicrophone>yes</recordMicrophone>
+		<recordBitDepth>16-bit</recordBitDepth>
+		<recordVideoFps>30</recordVideoFps>
+		<recordVideoCodec>default</recordVideoCodec>
+	</record>
+	<broadcast>
+		<broadcastMode>direct</broadcastMode>
+		<broadcastVideoQuality>mid</broadcastVideoQuality>
+		<broadcastVideoQualityCustom />
+		<broadcastServers><server name="default" protocol="1" format="1" bitrate="128" />
+		</broadcastServers>
+		<broadcastServer>default</broadcastServer>
+		<broadcastDirectFormat>mp3</broadcastDirectFormat>
+		<broadcastDirectPort>8000</broadcastDirectPort>
+		<broadcastDirectQuality>medium</broadcastDirectQuality>
+		<broadcastDirectMaxClients>64</broadcastDirectMaxClients>
+		<broadcastDirectName />
+		<broadcastSongInfo>yes</broadcastSongInfo>
+		<broadcastSongInfoFormat>%artist - %titleremix</broadcastSongInfoFormat>
+		<podcastName>My VirtualDJ Mix</podcastName>
+		<broadcastVideoProvider>0</broadcastVideoProvider>
+		<broadcastVideoURL />
+		<broadcastVideoKey />
+	</broadcast>
+	<options>
+		<language>English</language>
+		<loadSecurity modified="yes">off</loadSecurity>
+		<endOfSongWarning>30</endOfSongWarning>
+		<autoDiscMarker>no</autoDiscMarker>
+		<sandboxSplitHeadphones>yes</sandboxSplitHeadphones>
+		<sandboxPreviewOnly>no</sandboxPreviewOnly>
+		<VDJScriptGlobalVariables>$colorscheme=0=0.00000, $4decks=0=1.00000, $waveformpos=0=1.00000, $4mixer=0=1.00000, $phrasecircle=0=1.00000, $4waveforms=0=0.00000, $spinner=1=2.00000, $cfassign=0=0.00000, $decklayout=0=0.00000, $pureblackdecktheme=0=3.00000</VDJScriptGlobalVariables>
+		<crashGuard>yes</crashGuard>
+		<crashReportLevel>0</crashReportLevel>
+		<poiEditorShowAll>no</poiEditorShowAll>
+		<poiEditorSnap>no</poiEditorSnap>
+		<database>1796479875</database>
+		<lastUsedBuild>9746</lastUsedBuild>
+		<lastUse modified="yes">1796594243</lastUse>
+		<timestamp>0</timestamp>
+		<guid>5c0a97b9-6654-4535-90bf-b709a5361efe</guid>
+		<guid2>dbe46712-a39a-4b0b-abd3-fa3d00001116</guid2>
+		<nonColoredPoi>Default</nonColoredPoi>
+		<colorPicker>auto</colorPicker>
+		<colorPickersystemCustom />
+		<lightShowProgram>Auto</lightShowProgram>
+		<settingPage modified="yes">Controllers</settingPage>
+		<showTutorials modified="yes">no</showTutorials>
+		<shopDemoMode>no</shopDemoMode>
+		<dontShowAgain>eqMode, MXTRCKGO-detected</dontShowAgain>
+		<autoUpdateFailedCount>0</autoUpdateFailedCount>
+		<autoUpdateFailedSvn>0</autoUpdateFailedSvn>
+		<autoUpdateFailedTime />
+		<vstFxFolder />
+		<showTipOfTheDay modified="yes">no</showTipOfTheDay>
+		<tipOfTheDayAlreadySeen />
+		<skinStarterTip>20792</skinStarterTip>
+		<limitedEdition>no</limitedEdition>
+		<forceLite>no</forceLite>
+		<startOfDayHour>8</startOfDayHour>
+		<eventSchedule />
+		<automaticDatabaseBackupPeriod>0</automaticDatabaseBackupPeriod>
+		<databaseBackupLast modified="yes">1796479878</databaseBackupLast>
+		<databaseBackupLocation />
+		<watchFolders />
+		<fluidAnalysis>auto</fluidAnalysis>
+		<fluidRange>60-180</fluidRange>
+		<fluidSensitivity>30</fluidSensitivity>
+		<fluidDownbeatSensitivity>8</fluidDownbeatSensitivity>
+		<actionEditorDefaultView>natural language</actionEditorDefaultView>
+		<aiPromptQuality>fast thinking</aiPromptQuality>
+	</options>
+	<performance>
+		<stemsRealtimeSeparation>Always</stemsRealtimeSeparation>
+		<stemsSavedStems>Manual</stemsSavedStems>
+		<stemsFix />
+		<stemsSavedFolder />
+		<stemsFixExtra />
+		<stemsSpeed>0, 540</stemsSpeed>
+		<skinUseLowPowerGPU>yes</skinUseLowPowerGPU>
+		<skinFPS>60</skinFPS>
+		<sampleRate>48000</sampleRate>
+		<latency>0</latency>
+		<maxPreloadLength>60</maxPreloadLength>
+		<maxStemLength>60</maxStemLength>
+		<pitchQuality modified="yes">4</pitchQuality>
+		<scratchFilterQuality>32</scratchFilterQuality>
+		<songLoadPriority>normal</songLoadPriority>
+		<experimentalBeatAnalyzer modified="yes">yes</experimentalBeatAnalyzer>
+		<experimentalSkinEngine>auto</experimentalSkinEngine>
+		<experimentalWaveColors>yes</experimentalWaveColors>
+		<experimentalFasterStartup>no</experimentalFasterStartup>
+		<analyzeSongsOnView>yes</analyzeSongsOnView>
+		<keepBPMonAnalyzerUpdate>no</keepBPMonAnalyzerUpdate>
+		<peakAudioCpu modified="yes">0.0</peakAudioCpu>
+		<peakAudioCpuStems>0.0</peakAudioCpuStems>
+	</performance>
+</settings>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mapper device="MXTRCKGO" author="Atomix Productions" version="850" date="2026-12-06">
+	<map value="ONINIT" action="fake_hp on &amp; fake_master on" />
+	<map value="ONEXIT" action="fake_hp off &amp; fake_master off" />
+	<map value="SHIFT" action="shift" />
+	<map value="PLAY" action="play_button" />
+	<map value="SHIFT_PLAY" action="play_stutter" />
+	<map value="LED_PLAY" action="pioneer_play" />
+	<map value="CUE" action="cue_button" />
+	<map value="SHIFT_CUE" action="goto_start" />
+	<map value="LED_CUE" action="pioneer_cue" />
+	<map value="SYNC" action="sync" />
+	<map value="LED_SYNC" action="pitch_reset ? blink : is_sync" />
+	<map value="SHIFT_SYNC" action="pitch_reset" />
+	<map value="LEVEL" action="gain" />
+	<map value="FILTER" action="var &apos;$eqlowmode&apos; ? eq_low : filter" />
+	<map value="PFL" action="pfl" />
+	<map value="FADE_FX" action="effect_mixfx_activate" />
+	<map value="SHIFT_FADE_FX" action="effect_mixfx_select" />
+	<map value="LED_FADE_FX" action="effect_mixfx_activate ? get_mixfx_active ? blink : on : off" />
+	<map value="CROSSFADER" action="crossfader" />
+	<map value="MASTER_VOLUME" action="master_volume" />
+	<map value="HEADPHONES_VOLUME" action="headphone_volume" />
+	<map value="PITCH" action="param_invert &amp; volume" />
+	<map value="JOG" action="touchwheel" />
+	<map value="JOG_TOUCH" action="touchwheel_touch" />
+	<map value="ACAPELLA" action="padfx &apos;echo out&apos; &apos;stemfx:Vocal&apos; off &amp; padfx &apos;echo out&apos; &apos;stemfx:MeloRhythm&apos; ? padfx &apos;echo out&apos; &apos;stemfx:MeloRhythm&apos; : down ? stem_pad &apos;acapella&apos; : nothing" />
+	<map value="INSTRUMENTAL" action="padfx &apos;echo out&apos; &apos;stemfx:MeloRhythm&apos; off &amp; padfx &apos;echo out&apos; &apos;stemfx:Vocal&apos; ? padfx &apos;echo out&apos; &apos;stemfx:Vocal&apos; : down ? stem_pad &apos;instrumental&apos; : nothing" />
+	<map value="SHIFT_ACAPELLA" action="stem_pad &apos;acapella&apos; ? down ? stem_pad &apos;acapella&apos; : nothing : padfx &apos;echo out&apos; &apos;stemfx:Vocal&apos; off &amp; padfx &apos;echo out&apos; &apos;stemfx:MeloRhythm&apos;" />
+	<map value="SHIFT_INSTRUMENTAL" action="stem_pad &apos;instrumental&apos; ? down ? stem_pad &apos;instrumental&apos; : nothing : padfx &apos;echo out&apos; &apos;stemfx:MeloRhythm&apos; off &amp; padfx &apos;echo out&apos; 80% 1bt &apos;stemfx:Vocal&apos;" />
+	<map value="LED_ACAPELLA" action="padfx &apos;echo out&apos; 80% 1bt &apos;stemfx:MeloRhythm&apos; ? true : stem_pad &apos;acapella&apos;" />
+	<map value="LED_INSTRUMENTAL" action="padfx &apos;echo out&apos; 80% 1bt &apos;stemfx:Vocal&apos; ? true : stem_pad &apos;instrumental&apos;" />
+	<map value="BROWSE" action="browser_scroll" />
+	<map value="SHIFT_BROWSE" action="param_bigger 0 ? browser_scroll +10 : browser_scroll -10" />
+	<map value="BROWSE_PUSH" action="holding ? browser_window &apos;folders&apos; ? browser_folder : browser_window &apos;songs&apos; : browser_window &apos;folders&apos; ? browser_enter : browser_window &apos;folders&apos;" />
+	<map value="SHIFT_BROWSE_PUSH" action="browser_window &apos;sideview&apos; ? sideview +1 : browser_window &apos;sideview&apos;" />
+	<map value="LOAD" action="doubleclick ? clone_from_deck : load" />
+	<map value="LED_LOAD" action="load_pulse 1000ms ? on : loaded ? blink 250ms : off" />
+	<map value="SHIFT_LOAD" action="device_side &apos;left&apos; ? toggle &apos;$eqlowmode&apos; : deck all vinyl_mode" />
+	<map value="SHIFT_LED_LOAD" action="device_side &apos;left&apos; ? toggle &apos;$eqlowmode&apos; : deck left vinyl_mode" />
+	<map value="MODE" action="pad_page 4 ? pad_page 12 : pad_page +1" />
+	<map value="LED_MODE1" action="shift ? off : pad_page 3 ? off : pad_page 1" />
+	<map value="LED_MODE2" action="shift ? off : pad_page 3 ? on : pad_page 2" />
+	<map value="LED_MODE3" action="shift ? off : pad_page 3 ? on : pad_page 4" />
+	<map value="LED_MODE4" action="shift ? off : pad_page 3 ? off : pad_page 12" />
+	<map value="PAD1" action="pad 1" />
+	<map value="PAD2" action="pad 2" />
+	<map value="PAD3" action="pad 3" />
+	<map value="PAD4" action="pad 4" />
+	<map value="SHIFT_PAD1" action="padshift 1" />
+	<map value="SHIFT_PAD2" action="padshift 2" />
+	<map value="SHIFT_PAD3" action="padshift 3" />
+	<map value="SHIFT_PAD4" action="padshift 4" />
+	<map value="SHIFT_JOG" action="param_multiply 0.5 &amp; song_pos" modified="1796593406" />
+</mapper>
