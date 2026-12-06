@@ -6,10 +6,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import plistlib
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -70,6 +72,19 @@ CHROME_SAFE_SUBKEYS: dict[str, set[str]] = {
     "session": {"restore_on_startup"},
     "password_manager": {"leak_detection_enabled"},
 }
+
+SEELESEEK_REL_PLIST = Path("Library/Preferences/computerdata.seeleseek.plist")
+SEELESEEK_DOMAIN = "computerdata.seeleseek"
+SEELESEEK_REDACTED_KEYS = {"seeleseek.username", "seeleseek.password"}
+SEELESEEK_SKIP_KEYS = {"settingsDownloadDefaultsMigratedV2"}
+SEELESEEK_SENSITIVE_SUBSTRINGS = (
+    "password",
+    "token",
+    "secret",
+    "auth",
+    "cookie",
+    "session",
+)
 
 
 def is_vdj_sensitive(el: ET.Element) -> bool:
@@ -400,6 +415,65 @@ def import_chrome(chrome_dir: Path, force: bool) -> None:
             print("All tracked Chrome extensions are already installed.")
 
 
+def is_seeleseek_portable_key(key: str, val: Any) -> bool:
+    """Return True if a SeeleSeek plist key is safe and portable to back up."""
+    if key in SEELESEEK_REDACTED_KEYS or key in SEELESEEK_SKIP_KEYS:
+        return False
+    low = key.lower()
+    if any(sub in low for sub in SEELESEEK_SENSITIVE_SUBSTRINGS):
+        return False
+    if isinstance(val, str) and "@" in val:
+        return False
+    return key == "SeeleSeek.SharedFolders" or key.startswith("settings")
+
+
+def export_seeleseek(plist_path: Path) -> None:
+    """Export sanitized SeeleSeek preferences to the dotfiles repo as XML plist."""
+    if not plist_path.exists():
+        print(f"Skipped SeeleSeek (not found: {plist_path})")
+        return
+    with plist_path.open("rb") as f:
+        data = plistlib.load(f)
+
+    exported = {
+        k: v for k, v in data.items() if is_seeleseek_portable_key(k, v)
+    }
+    dst = REPO_DIR / SEELESEEK_REL_PLIST
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with dst.open("wb") as f:
+        plistlib.dump(exported, f, fmt=plistlib.FMT_XML, sort_keys=True)
+    print(f"Exported {SEELESEEK_REL_PLIST} ({len(exported)} setting(s))")
+
+
+def import_seeleseek(plist_path: Path, force: bool) -> None:
+    """Restore SeeleSeek preferences via defaults import, preserving local login/bookmarks."""
+    src = REPO_DIR / SEELESEEK_REL_PLIST
+    if not src.exists():
+        return
+    check_process_not_running("seeleseek", "SeeleSeek", force)
+    with src.open("rb") as f:
+        exported = plistlib.load(f)
+
+    local_data: dict[str, Any] = {}
+    if plist_path.exists():
+        shutil.copy2(plist_path, plist_path.with_suffix(".plist.bak"))
+        with plist_path.open("rb") as f:
+            local_data = plistlib.load(f)
+
+    local_data.update(exported)
+    with tempfile.NamedTemporaryFile(suffix=".plist", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+        plistlib.dump(local_data, tmp, fmt=plistlib.FMT_XML, sort_keys=True)
+    try:
+        subprocess.run(
+            ["defaults", "import", SEELESEEK_DOMAIN, str(tmp_path)],
+            check=True,
+        )
+    finally:
+        tmp_path.unlink(missing_ok=True)
+    print(f"Imported {SEELESEEK_DOMAIN} ({len(exported)} setting(s); local login/bookmarks preserved)")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Sync macOS dotfiles, Homebrew Brewfile, Chrome settings, and VirtualDJ config."
@@ -414,13 +488,18 @@ def main() -> None:
         type=Path,
         default=Path(os.environ.get("CHROME_DIR", str(HOME_DIR / CHROME_REL_DIR))),
     )
+    parser.add_argument(
+        "--seeleseek-plist",
+        type=Path,
+        default=Path(os.environ.get("SEELESEEK_PLIST", str(HOME_DIR / SEELESEEK_REL_PLIST))),
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     for cmd_name in ("export", "push"):
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "home", "brew"),
+            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew"),
             default="all",
         )
         if cmd_name == "push":
@@ -430,7 +509,7 @@ def main() -> None:
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "home", "brew"),
+            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew"),
             default="all",
         )
         p.add_argument("--force", action="store_true")
@@ -449,6 +528,8 @@ def main() -> None:
             export_vdj(args.vdj_dir)
         if only in ("all", "chrome"):
             export_chrome(args.chrome_dir)
+        if only in ("all", "seeleseek"):
+            export_seeleseek(args.seeleseek_plist)
         if args.command == "push":
             subprocess.run(["git", "-C", str(REPO_DIR), "add", "-A"], check=True)
             status = subprocess.run(
@@ -471,6 +552,8 @@ def main() -> None:
             import_vdj(args.vdj_dir, args.force, args.skip_settings)
         if only in ("all", "chrome"):
             import_chrome(args.chrome_dir, args.force)
+        if only in ("all", "seeleseek"):
+            import_seeleseek(args.seeleseek_plist, args.force)
 
 
 if __name__ == "__main__":

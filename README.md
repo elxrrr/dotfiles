@@ -1,3 +1,3 @@
 # dotfiles
 
-My macOS dotfiles, Homebrew Brewfile, Chrome settings, and VirtualDJ config
+My macOS dotfiles, Homebrew Brewfile, Chrome, SeeleSeek, and VirtualDJ configs
