@@ -5,6 +5,8 @@ brew "ffmpeg"
 brew "gh"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
+# Mac App Store command-line interface
+brew "mas"
 # Agent orchestration platform
 cask "antigravity"
 # Voice and text chat software
@@ -29,3 +31,4 @@ cask "visual-studio-code"
 cask "iamprivacy/waves/waves"
 # Native desktop client for WhatsApp
 cask "whatsapp"
+mas "uBlock Origin Lite", id: 6745342698

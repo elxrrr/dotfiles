@@ -1,0 +1,20 @@
+[
+  {
+    "name": "seeleseek",
+    "app_bundle": "seeleseek.app",
+    "github": "bretth18/seeleseek",
+    "url": "https://github.com/bretth18/seeleseek/releases/latest"
+  },
+  {
+    "name": "RemoveMacAI",
+    "app_bundle": "RemoveMacAI.app",
+    "github": "omlahore/RemoveMacAI",
+    "url": "https://github.com/omlahore/RemoveMacAI/releases/latest"
+  },
+  {
+    "name": "VirtualDJ",
+    "app_bundle": "VirtualDJ.app",
+    "url": "https://www.virtualdj.com/download/",
+    "notes": "Custom skin: https://github.com/elxrrr/pro-pure-black"
+  }
+]

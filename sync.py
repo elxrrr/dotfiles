@@ -269,11 +269,34 @@ def export_brew() -> None:
     if shutil.which("brew") is None:
         print("Skipped Brewfile (brew not found)")
         return
+    brewfile = REPO_DIR / "Brewfile"
     subprocess.run(
-        ["brew", "bundle", "dump", "--force", "--file", str(REPO_DIR / "Brewfile")],
+        ["brew", "bundle", "dump", "--force", "--file", str(brewfile)],
         check=True,
     )
+    txt = brewfile.read_text(encoding="utf-8")
+    if "6745342698" not in txt:
+        if not txt.endswith("\n"):
+            txt += "\n"
+        txt += 'mas "uBlock Origin Lite", id: 6745342698\n'
+        brewfile.write_text(txt, encoding="utf-8")
     print("Exported Brewfile")
+
+
+def check_manual_apps() -> None:
+    """Print download links for non-Homebrew apps missing from /Applications."""
+    apps_file = REPO_DIR / "apps.json"
+    if not apps_file.exists():
+        return
+    apps = json.loads(apps_file.read_text(encoding="utf-8"))
+    missing = [a for a in apps if not (Path("/Applications") / a["app_bundle"]).exists()]
+    if missing:
+        print("Non-Homebrew apps to install manually:")
+        for a in missing:
+            note = f" ({a['notes']})" if a.get("notes") else ""
+            print(f"  - {a['name']}: {a['url']}{note}")
+    else:
+        print("All tracked non-Homebrew apps are installed.")
 
 
 def import_brew(run_brew: bool) -> None:
@@ -285,6 +308,7 @@ def import_brew(run_brew: bool) -> None:
         print("Installed packages from Brewfile")
     else:
         print(f"Brewfile ready: run `brew bundle --file {brewfile}` (or pass --brew)")
+    check_manual_apps()
 
 
 def export_vdj(vdj_dir: Path) -> None:
@@ -515,6 +539,7 @@ def main() -> None:
         p.add_argument("--force", action="store_true")
         p.add_argument("--skip-settings", action="store_true")
         p.add_argument("--brew", action="store_true", help="Run `brew bundle` during import")
+        p.add_argument("--macos", action="store_true", help="Apply macOS defaults from macos.sh")
 
     args = parser.parse_args()
     only = args.only
@@ -554,6 +579,12 @@ def main() -> None:
             import_chrome(args.chrome_dir, args.force)
         if only in ("all", "seeleseek"):
             import_seeleseek(args.seeleseek_plist, args.force)
+        macos_script = REPO_DIR / "macos.sh"
+        if only == "all" and macos_script.exists():
+            if args.macos:
+                subprocess.run(["bash", str(macos_script)], check=True)
+            else:
+                print(f"macOS defaults script ready: run {macos_script} (or pass --macos)")
 
 
 if __name__ == "__main__":
