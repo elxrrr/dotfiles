@@ -1,0 +1,42 @@
+{
+  "autofill": {
+    "credit_card_enabled": false,
+    "email_verification_enabled": false,
+    "profile_enabled": false
+  },
+  "bookmark_bar": {
+    "show_tab_groups": false
+  },
+  "browser": {
+    "enable_spellchecking": false
+  },
+  "credentials_enable_autosignin": false,
+  "credentials_enable_service": false,
+  "download_bubble": {
+    "partial_view_enabled": false
+  },
+  "intl": {
+    "accept_languages": "en-GB",
+    "selected_languages": "en-GB"
+  },
+  "payments": {
+    "can_make_payment_enabled": false
+  },
+  "spellcheck": {
+    "dictionaries": [
+      "en-GB"
+    ],
+    "use_spelling_service": false
+  },
+  "toolbar": {
+    "pinned_cast_migration_complete": true,
+    "pinned_chrome_labs_migration_complete": true
+  },
+  "translate": {
+    "enabled": false
+  },
+  "vertical_tabs": {
+    "collapsed_state": false,
+    "uncollapsed_width": 240
+  }
+}

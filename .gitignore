@@ -1,8 +1,12 @@
 .DS_Store
+*.bak
+__pycache__/
 license.dat
 database.xml
 Cache/
 Backup/
 systemreport_session.txt
-*.bak
-__pycache__/
+Cookies*
+Login Data*
+Web Data*
+Local State

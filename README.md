@@ -1,3 +1,3 @@
-# virtualdj-config
+# dotfiles
 
-My VirtualDJ lists, custom controller mappings, history, and preferences
+My macOS dotfiles, Homebrew Brewfile, Chrome settings, and VirtualDJ config
