@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync VirtualDJ lists, mappers, filters, pads, sideview, and sanitized settings."""
+"""Sync VirtualDJ lists, mappers, history, pads, sideview, and sanitized settings."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ DEFAULT_VDJ_DIR = Path(
 SYNC_DIRS = [
     "MyLists",
     "Mappers",
-    "Folders/Filters",
+    "History",
     "Pads",
     "Sideview",
 ]
@@ -227,7 +227,7 @@ def cmd_import(vdj_dir: Path, force: bool, skip_settings: bool) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sync VirtualDJ lists, mappers, filters, and sanitized settings."
+        description="Sync VirtualDJ lists, mappers, history, and sanitized settings."
     )
     parser.add_argument(
         "--vdj-dir",
@@ -259,7 +259,7 @@ def main() -> None:
         imp_p.add_argument(
             "--skip-settings",
             action="store_true",
-            help="Restore lists/mappers/filters only, leaving settings.xml untouched",
+            help="Restore lists/mappers/history only, leaving settings.xml untouched",
         )
 
     args = parser.parse_args()
