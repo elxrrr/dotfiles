@@ -138,7 +138,7 @@
 		</skinWindows>
 		<skinPanels>barcounter, !videomixer, audiomixer, !scratchmixer, !mastermixer, !rightdeck2, rightdeck4, browser</skinPanels>
 		<skinTextzones />
-		<skinSplitState>cover=0.150, sideview=0.812762, folders=0.180, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
+		<skinSplitState>cover=0.150, sideview=0.812762, folders=0.076735, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
 		<skinRacks />
 	</skins>
 	<audio>
@@ -303,14 +303,14 @@
 		<showVideo>no</showVideo>
 		<showKaraoke>no</showKaraoke>
 		<searchFields>7</searchFields>
-		<browserColumns>file=alba(12.35),arti(24.69),albu(11.11),trck(2.83),titl(19.39),leng(9.88),bpm(9.88),key(9.88)|side=titl(40),arti(40),mix(20)|side(rmix)=mix(100)|file(samp)=spla(4),spos(4),titl(88),sedi(4)|file(play)=titl(25),arti(25),mix(20),leng(10),bpm(10),key(10)|file(ai)=titl(20),arti(20),comm(60)|file(ask)=msg(60),from(20),askd(20)</browserColumns>
+		<browserColumns modified="yes">file=alba(3.5),arti(24),albu(20),trck(4),titl(33),leng(5.5),bpm(5.5),key(4.5)|side=alba(3.5),arti(24),albu(20),trck(4),titl(33),leng(5.5),bpm(5.5),key(4.5)|side(rmix)=mix(100)|file(samp)=spla(4),spos(4),titl(88),sedi(4)|file(play)=alba(3.5),arti(24),albu(20),trck(4),titl(33),leng(5.5),bpm(5.5),key(4.5)|file(ai)=titl(20),arti(20),comm(60)|file(ask)=msg(60),from(20),askd(20)|file(virt)=alba(3.5),arti(24),albu(20),trck(4),titl(33),leng(5.5),bpm(5.5),key(4.5)</browserColumns>
 		<browserSort>file=Key;Track|file(samp)=Original Sort Order|file(ask)=Original Sort Order</browserSort>
 		<browserGridColumns />
 		<infoviewColumns>alba,titl,arti,mix,year,albu,genr,bpm,key,leng,1see,Xply,play,comm,usr1,usr2</infoviewColumns>
 		<showHorizontalSideList>no</showHorizontalSideList>
 		<lockFolderOrder>no</lockFolderOrder>
 		<keepSortOrder>yes</keepSortOrder>
-		<rememberRecurse>no</rememberRecurse>
+		<rememberRecurse modified="yes">yes</rememberRecurse>
 		<browserSearchByFirstLetter>no</browserSearchByFirstLetter>
 		<lastSelectedFolder modified="yes">/Volumes/EllieNVME/music/downloads</lastSelectedFolder>
 		<coverFlow>no</coverFlow>
@@ -324,7 +324,7 @@
 		<showZipKaraoke>yes</showZipKaraoke>
 		<showM3UAsFolders>yes</showM3UAsFolders>
 		<fontSize modified="yes">0.750</fontSize>
-		<browserPadding modified="yes">Medium</browserPadding>
+		<browserPadding modified="yes">None</browserPadding>
 		<browserBPMDigits>1</browserBPMDigits>
 		<savePlaylist>yes</savePlaylist>
 		<saveUnplayedToSidelist>no</saveUnplayedToSidelist>
@@ -493,7 +493,7 @@
 		<poiEditorSnap>no</poiEditorSnap>
 		<database>1796479875</database>
 		<lastUsedBuild>9746</lastUsedBuild>
-		<lastUse modified="yes">1796594243</lastUse>
+		<lastUse modified="yes">1796597044</lastUse>
 		<timestamp>0</timestamp>
 		<guid>5c0a97b9-6654-4535-90bf-b709a5361efe</guid>
 		<guid2>dbe46712-a39a-4b0b-abd3-fa3d00001116</guid2>
@@ -501,7 +501,7 @@
 		<colorPicker>auto</colorPicker>
 		<colorPickersystemCustom />
 		<lightShowProgram>Auto</lightShowProgram>
-		<settingPage modified="yes">Controllers</settingPage>
+		<settingPage modified="yes">Options</settingPage>
 		<showTutorials modified="yes">no</showTutorials>
 		<shopDemoMode>no</shopDemoMode>
 		<dontShowAgain>eqMode, MXTRCKGO-detected</dontShowAgain>
