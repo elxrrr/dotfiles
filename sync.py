@@ -12,6 +12,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
@@ -283,6 +286,179 @@ def export_brew() -> None:
     print("Exported Brewfile")
 
 
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Stop redirects so Location headers can be inspected without downloading the body."""
+
+    def redirect_request(self, req: Any, fp: Any, code: int, msg: str, headers: Any, newurl: str) -> None:
+        return None
+
+
+def _http_get_text(url: str, headers: dict[str, str] | None = None, timeout: int = 30) -> str:
+    req_headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"}
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8", errors="replace")
+
+
+def resolve_github_release_asset(app: dict[str, Any]) -> tuple[str, str, str]:
+    """Resolve the latest GitHub release asset URL, filename, and tag for an app."""
+    repo = app["github"]
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "dotfiles-sync",
+    }
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    release = json.loads(
+        _http_get_text(f"https://api.github.com/repos/{repo}/releases/latest", headers=headers)
+    )
+    tag = str(release.get("tag_name") or "latest")
+    asset_re = re.compile(app.get("asset_regex") or r"\.(pkg|dmg|zip)$", re.IGNORECASE)
+    exclude_re = re.compile(app.get("exclude_regex") or r"(dSYMs|\.sha256$)", re.IGNORECASE)
+
+    for asset in release.get("assets") or []:
+        name = str(asset.get("name") or "")
+        url = str(asset.get("browser_download_url") or "")
+        if not name or not url:
+            continue
+        if exclude_re.search(name):
+            continue
+        if asset_re.search(name):
+            return url, name, tag
+
+    raise RuntimeError(f"No matching macOS release asset found in {repo} ({tag})")
+
+
+def resolve_virtualdj_beta(app: dict[str, Any]) -> tuple[str, str, str]:
+    """Resolve the latest VirtualDJ macOS Early Access/beta .pkg URL and build label."""
+    build_page_url = app.get("url") or "https://virtualdj.com/download/build.html"
+    html = _http_get_text(build_page_url)
+
+    select_match = re.search(r'<select[^>]*name=["\']build["\'][^>]*>([\s\S]*?)</select>', html, re.IGNORECASE)
+    if not select_match:
+        raise RuntimeError(f"Could not find build selector at {build_page_url}")
+
+    options = re.findall(
+        r'<option[^>]*value=["\'](\d+)["\'][^>]*>([^<]+)</option>',
+        select_match.group(1),
+        re.IGNORECASE,
+    )
+    if not options:
+        raise RuntimeError(f"No build options found at {build_page_url}")
+
+    chosen_build, chosen_label = next(
+        ((b, lbl.strip()) for b, lbl in options if "early access" in lbl.lower() or "beta" in lbl.lower()),
+        (options[0][0], options[0][1].strip()),
+    )
+
+    redirect_url = f"https://virtualdj.com/download/mac/{chosen_build}"
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+    req = urllib.request.Request(
+        redirect_url,
+        headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"},
+    )
+    location: str | None = None
+    try:
+        with opener.open(req, timeout=30) as resp:
+            location = resp.headers.get("Location") or resp.geturl()
+    except urllib.error.HTTPError as err:
+        if err.code in (301, 302, 303, 307, 308):
+            location = err.headers.get("Location")
+        else:
+            raise
+
+    if not location:
+        raise RuntimeError(f"VirtualDJ did not return a download redirect for build {chosen_build}")
+
+    pkg_url = urllib.parse.urljoin(redirect_url, location)
+    filename = Path(urllib.parse.urlparse(pkg_url).path).name or f"install_virtualdj_b{chosen_build}_mac.pkg"
+    return pkg_url, filename, chosen_label
+
+
+def resolve_app_download(app: dict[str, Any]) -> tuple[str, str, str]:
+    """Dispatch app download URL resolution by configured source type."""
+    source = app.get("source")
+    if source == "github_release":
+        return resolve_github_release_asset(app)
+    if source == "virtualdj_beta":
+        return resolve_virtualdj_beta(app)
+    raise RuntimeError(f"Unsupported app source for {app.get('name')}: {source!r}")
+
+
+def download_file(url: str, dst: Path, timeout: int = 180) -> None:
+    """Stream url to dst on disk."""
+    req = urllib.request.Request(url, headers={"User-Agent": "dotfiles-sync"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp, dst.open("wb") as out:
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            out.write(chunk)
+
+
+def install_app_bundle(src_app: Path, app_bundle: str) -> None:
+    """Copy a .app bundle into /Applications, using sudo if needed."""
+    dst_app = Path("/Applications") / app_bundle
+    needs_sudo = not os.access("/Applications", os.W_OK) or (dst_app.exists() and not os.access(dst_app, os.W_OK))
+    prefix = ["sudo"] if needs_sudo else []
+
+    if dst_app.exists():
+        subprocess.run([*prefix, "rm", "-rf", str(dst_app)], check=True)
+    subprocess.run([*prefix, "ditto", str(src_app), str(dst_app)], check=True)
+
+
+def _find_app_bundle(root_dir: Path, app_bundle: str) -> Path:
+    exact = [p for p in root_dir.rglob(app_bundle) if p.is_dir() and "__MACOSX" not in p.parts]
+    if exact:
+        return exact[0]
+    fallback = [p for p in root_dir.rglob("*.app") if p.is_dir() and "__MACOSX" not in p.parts]
+    if fallback:
+        return fallback[0]
+    raise RuntimeError(f"Could not find {app_bundle} inside {root_dir}")
+
+
+def install_downloaded_artifact(artifact: Path, app_bundle: str) -> None:
+    """Install a downloaded .pkg, .zip, or .dmg into /Applications."""
+    suffix = artifact.suffix.lower()
+    if suffix == ".pkg":
+        subprocess.run(["sudo", "installer", "-pkg", str(artifact), "-target", "/"], check=True)
+        return
+
+    if suffix == ".zip":
+        extract_dir = artifact.parent / "extracted"
+        extract_dir.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ditto", "-x", "-k", str(artifact), str(extract_dir)], check=True)
+        src_app = _find_app_bundle(extract_dir, app_bundle)
+        install_app_bundle(src_app, app_bundle)
+        return
+
+    if suffix == ".dmg":
+        proc = subprocess.run(
+            ["hdiutil", "attach", str(artifact), "-nobrowse", "-quiet", "-plist"],
+            capture_output=True,
+            check=True,
+        )
+        info = plistlib.loads(proc.stdout)
+        mount_point = next(
+            (Path(ent["mount-point"]) for ent in info.get("system-entities", []) if ent.get("mount-point")),
+            None,
+        )
+        if mount_point is None:
+            raise RuntimeError(f"Failed to determine mount point for {artifact.name}")
+        try:
+            src_app = _find_app_bundle(mount_point, app_bundle)
+            install_app_bundle(src_app, app_bundle)
+        finally:
+            subprocess.run(["hdiutil", "detach", str(mount_point), "-quiet"], check=False)
+        return
+
+    raise RuntimeError(f"Unsupported installer format: {artifact.name}")
+
+
 def check_manual_apps() -> None:
     """Print download links for non-Homebrew apps missing from /Applications."""
     apps_file = REPO_DIR / "apps.json"
@@ -291,12 +467,41 @@ def check_manual_apps() -> None:
     apps = json.loads(apps_file.read_text(encoding="utf-8"))
     missing = [a for a in apps if not (Path("/Applications") / a["app_bundle"]).exists()]
     if missing:
-        print("Non-Homebrew apps to install manually:")
+        print("Non-Homebrew apps to install (pass --apps to download & install automatically):")
         for a in missing:
             note = f" ({a['notes']})" if a.get("notes") else ""
             print(f"  - {a['name']}: {a['url']}{note}")
     else:
         print("All tracked non-Homebrew apps are installed.")
+
+
+def install_apps(force: bool, dry_run: bool) -> None:
+    """Download and install apps listed in apps.json (missing ones, or all with --force)."""
+    apps_file = REPO_DIR / "apps.json"
+    if not apps_file.exists():
+        return
+    apps = json.loads(apps_file.read_text(encoding="utf-8"))
+
+    for app in apps:
+        name = app["name"]
+        app_bundle = app["app_bundle"]
+        installed_path = Path("/Applications") / app_bundle
+        if installed_path.exists() and not force:
+            print(f"Already installed: {name} (pass --force to reinstall/update)")
+            continue
+
+        url, filename, version_label = resolve_app_download(app)
+        if dry_run:
+            print(f"[dry-run] Would download & install {name} ({version_label}): {url}")
+            continue
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            artifact = Path(tmpdir) / filename
+            print(f"Downloading {name} ({version_label})...")
+            download_file(url, artifact)
+            print(f"Installing {name}...")
+            install_downloaded_artifact(artifact, app_bundle)
+            print(f"Installed {name} ({version_label})")
 
 
 def import_brew(run_brew: bool) -> None:
@@ -308,7 +513,6 @@ def import_brew(run_brew: bool) -> None:
         print("Installed packages from Brewfile")
     else:
         print(f"Brewfile ready: run `brew bundle --file {brewfile}` (or pass --brew)")
-    check_manual_apps()
 
 
 def export_vdj(vdj_dir: Path) -> None:
@@ -533,12 +737,14 @@ def main() -> None:
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew"),
+            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew", "apps"),
             default="all",
         )
         p.add_argument("--force", action="store_true")
         p.add_argument("--skip-settings", action="store_true")
         p.add_argument("--brew", action="store_true", help="Run `brew bundle` during import")
+        p.add_argument("--apps", action="store_true", help="Download and install apps from apps.json (seeleseek, RemoveMacAI, VirtualDJ beta)")
+        p.add_argument("--dry-run", action="store_true", help="Resolve app download URLs without downloading or installing")
         p.add_argument("--macos", action="store_true", help="Apply macOS defaults from macos.sh")
 
     args = parser.parse_args()
@@ -571,6 +777,11 @@ def main() -> None:
     else:
         if only in ("all", "brew"):
             import_brew(args.brew)
+        if only in ("all", "apps"):
+            if args.apps:
+                install_apps(args.force, args.dry_run)
+            else:
+                check_manual_apps()
         if only in ("all", "home"):
             import_home()
         if only in ("all", "vdj"):

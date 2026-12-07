@@ -2,19 +2,26 @@
   {
     "name": "seeleseek",
     "app_bundle": "seeleseek.app",
+    "source": "github_release",
     "github": "bretth18/seeleseek",
+    "asset_regex": "^seeleseek.*\\.(pkg|dmg|zip)$",
+    "exclude_regex": "(dSYMs|\\.sha256$)",
     "url": "https://github.com/bretth18/seeleseek/releases/latest"
   },
   {
     "name": "RemoveMacAI",
     "app_bundle": "RemoveMacAI.app",
+    "source": "github_release",
     "github": "omlahore/RemoveMacAI",
+    "asset_regex": "^RemoveMacAI.*\\.(zip|dmg|pkg)$",
+    "exclude_regex": "(dSYMs|\\.sha256$)",
     "url": "https://github.com/omlahore/RemoveMacAI/releases/latest"
   },
   {
     "name": "VirtualDJ",
     "app_bundle": "VirtualDJ.app",
-    "url": "https://www.virtualdj.com/download/",
+    "source": "virtualdj_beta",
+    "url": "https://virtualdj.com/download/build.html",
     "notes": "Custom skin: https://github.com/elxrrr/pro-pure-black"
   }
 ]

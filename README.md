@@ -1,3 +1,19 @@
 # dotfiles
 
-My macOS dotfiles, Homebrew Brewfile, Chrome, SeeleSeek, and VirtualDJ configs
+My macOS dotfiles, Homebrew Brewfile, Chrome, SeeleSeek, and VirtualDJ configs.
+
+## Usage
+
+```bash
+# Export configs/Brewfile from this Mac and push to GitHub
+python3 sync.py push
+
+# Full restore on a new Mac (Homebrew packages + direct-download apps + macOS settings)
+python3 sync.py restore --brew --apps --macos
+
+# Download/update seeleseek, RemoveMacAI, and the latest VirtualDJ Early Access beta
+python3 sync.py restore --only apps --apps --force
+
+# Preview resolved download URLs without downloading or installing
+python3 sync.py restore --only apps --apps --force --dry-run
+```
