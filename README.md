@@ -1,6 +1,6 @@
 # dotfiles
 
-My macOS dotfiles, Homebrew Brewfile, Chrome, SeeleSeek, and VirtualDJ configs.
+My macOS dotfiles, Dock layout, Homebrew Brewfile, Chrome, IINA, SeeleSeek, and VirtualDJ configs.
 
 ## Usage
 

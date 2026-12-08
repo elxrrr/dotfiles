@@ -29,3 +29,4 @@ cask "visual-studio-code"
 # Native desktop client for WhatsApp
 cask "whatsapp"
 mas "uBlock Origin Lite", id: 6745342698
+vscode "snowflake.snowflake-vsc"

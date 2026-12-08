@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Sync macOS dotfiles, Homebrew Brewfile, Chrome settings, and VirtualDJ config."""
+"""Sync macOS dotfiles, Dock layout, Homebrew Brewfile, Chrome, IINA, SeeleSeek, and VirtualDJ config."""
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import plistlib
@@ -87,6 +88,72 @@ SEELESEEK_SENSITIVE_SUBSTRINGS = (
     "auth",
     "cookie",
     "session",
+)
+
+DOCK_DOMAIN = "com.apple.dock"
+DOCK_REL_PLIST = Path("Library/Preferences/com.apple.dock.plist")
+DOCK_CONFIG_FILE = "dock.json"
+DOCK_SPACER_TYPES = {"spacer-tile", "small-spacer-tile", "flex-spacer-tile"}
+DOCK_FOLDER_OPTS = ("arrangement", "displayas", "showas", "preferreditemsize")
+DOCK_SAFE_SETTINGS = (
+    "autohide",
+    "autohide-delay",
+    "autohide-time-modifier",
+    "tilesize",
+    "magnification",
+    "largesize",
+    "orientation",
+    "mineffect",
+    "minimize-to-application",
+    "show-recents",
+    "static-only",
+    "showhidden",
+    "launchanim",
+    "enable-spring-load-actions-on-all-items",
+    "mru-spaces",
+    "expose-group-apps",
+    "wvous-tl-corner",
+    "wvous-tl-modifier",
+    "wvous-tr-corner",
+    "wvous-tr-modifier",
+    "wvous-bl-corner",
+    "wvous-bl-modifier",
+    "wvous-br-corner",
+    "wvous-br-modifier",
+)
+
+IINA_DOMAIN = "com.colliderli.iina"
+IINA_REL_PLIST = Path("Library/Preferences/com.colliderli.iina.plist")
+IINA_INPUT_CONF_REL_DIR = Path("Library/Application Support/com.colliderli.iina/input_conf")
+IINA_SKIP_PREFIXES = (
+    "NS",
+    "Apple",
+    "WebKit",
+    "com.apple.",
+    "SUHas",
+    "SULast",
+    "SUUpdate",
+    "MainWindowLast",
+    "iinaLastPlayed",
+)
+IINA_SKIP_EXACT = {"lastPlayedFilePath", "lastPlayedFilePosition"}
+IINA_SENSITIVE_SUBSTRINGS = (
+    "password",
+    "token",
+    "secret",
+    "apikey",
+    "api_key",
+    "auth",
+    "cookie",
+    "session",
+    "username",
+    "account",
+    "email",
+    "lastplayed",
+    "recentfile",
+    "lastroot",
+    "window frame",
+    "windowframe",
 )
 
 
@@ -702,9 +769,252 @@ def import_seeleseek(plist_path: Path, force: bool) -> None:
     print(f"Imported {SEELESEEK_DOMAIN} ({len(exported)} setting(s); local login/bookmarks preserved)")
 
 
+def load_domain_plist(domain: str, plist_path: Path, default_plist_path: Path) -> dict[str, Any] | None:
+    """Load preferences from live cfprefsd via `defaults export` or from plist_path."""
+    if plist_path == default_plist_path:
+        res = subprocess.run(
+            ["defaults", "export", domain, "-"],
+            capture_output=True,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout:
+            return plistlib.loads(res.stdout)
+    if plist_path.exists():
+        with plist_path.open("rb") as f:
+            return plistlib.load(f)
+    return None
+
+
+def _normalize_dock_path(cfurl: str) -> str:
+    """Convert a Dock tile _CFURLString into a portable POSIX path."""
+    parsed = urllib.parse.urlparse(cfurl)
+    path = urllib.parse.unquote(parsed.path) if parsed.scheme == "file" else cfurl
+    if len(path) > 1:
+        path = path.rstrip("/")
+    cryptex_prefix = "/System/Volumes/Preboot/Cryptexes/App/System/Applications/"
+    if path.startswith(cryptex_prefix):
+        app_name = Path(path).name
+        if (Path("/Applications") / app_name).exists():
+            path = f"/Applications/{app_name}"
+    home_str = str(HOME_DIR)
+    if path == home_str:
+        return "~"
+    if path.startswith(home_str + "/"):
+        return "~" + path[len(home_str) :]
+    return path
+
+
+def _dock_tile_to_entry(tile: dict[str, Any], include_folder_opts: bool = False) -> dict[str, Any] | None:
+    """Convert a com.apple.dock persistent tile dict into a portable dock.json entry."""
+    tile_type = tile.get("tile-type")
+    if tile_type in DOCK_SPACER_TYPES:
+        return {"type": tile_type}
+
+    tile_data = tile.get("tile-data") or {}
+    cfurl = (tile_data.get("file-data") or {}).get("_CFURLString")
+    if not cfurl:
+        return None
+
+    entry: dict[str, Any] = {
+        "type": tile_type or "file-tile",
+        "path": _normalize_dock_path(str(cfurl)),
+    }
+    if tile_data.get("file-label"):
+        entry["label"] = str(tile_data["file-label"])
+    if include_folder_opts:
+        for opt in DOCK_FOLDER_OPTS:
+            if opt in tile_data:
+                entry[opt] = tile_data[opt]
+    return entry
+
+
+def _entry_to_dock_tile(entry: dict[str, Any]) -> dict[str, Any] | None:
+    """Convert a dock.json entry back into a com.apple.dock tile dict."""
+    tile_type = entry.get("type", "file-tile")
+    if tile_type in DOCK_SPACER_TYPES:
+        return {"tile-type": tile_type, "tile-data": {}}
+
+    raw_path = entry.get("path", "")
+    if not raw_path:
+        return None
+    target = Path(raw_path).expanduser()
+    if not target.exists():
+        print(f"Skipped missing Dock item: {raw_path}")
+        return None
+
+    url = f"file://{urllib.parse.quote(str(target), safe='/')}"
+    if target.is_dir() and not url.endswith("/"):
+        url += "/"
+
+    tile_data: dict[str, Any] = {
+        "file-data": {
+            "_CFURLString": url,
+            "_CFURLStringType": 15,
+        }
+    }
+    for opt in DOCK_FOLDER_OPTS:
+        if opt in entry:
+            tile_data[opt] = entry[opt]
+    return {"tile-type": tile_type, "tile-data": tile_data}
+
+
+def export_dock(dock_plist: Path) -> None:
+    """Export Dock app layout, folders/others, and safe settings to dock.json."""
+    data = load_domain_plist(DOCK_DOMAIN, dock_plist, HOME_DIR / DOCK_REL_PLIST)
+    if data is None:
+        print(f"Skipped Dock (not found: {dock_plist})")
+        return
+
+    settings = {k: data[k] for k in sorted(DOCK_SAFE_SETTINGS) if k in data}
+    apps = [
+        entry
+        for tile in data.get("persistent-apps", [])
+        if (entry := _dock_tile_to_entry(tile, include_folder_opts=False)) is not None
+    ]
+    others = [
+        entry
+        for tile in data.get("persistent-others", [])
+        if (entry := _dock_tile_to_entry(tile, include_folder_opts=True)) is not None
+    ]
+
+    payload = {
+        "settings": settings,
+        "apps": apps,
+        "others": others,
+    }
+    (REPO_DIR / DOCK_CONFIG_FILE).write_text(
+        json.dumps(payload, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Exported {DOCK_CONFIG_FILE} ({len(apps)} app(s), {len(others)} other(s), {len(settings)} setting(s))")
+
+
+def import_dock(dock_plist: Path) -> None:
+    """Restore Dock layout and settings from dock.json and restart Dock."""
+    src = REPO_DIR / DOCK_CONFIG_FILE
+    if not src.exists():
+        return
+
+    cfg = json.loads(src.read_text(encoding="utf-8"))
+    if dock_plist.exists():
+        shutil.copy2(dock_plist, dock_plist.with_suffix(".plist.bak"))
+    local_data = load_domain_plist(DOCK_DOMAIN, dock_plist, HOME_DIR / DOCK_REL_PLIST) or {}
+
+    apps = [
+        tile
+        for entry in cfg.get("apps", [])
+        if (tile := _entry_to_dock_tile(entry)) is not None
+    ]
+    others = [
+        tile
+        for entry in cfg.get("others", [])
+        if (tile := _entry_to_dock_tile(entry)) is not None
+    ]
+
+    local_data["persistent-apps"] = apps
+    local_data["persistent-others"] = others
+    for k, v in cfg.get("settings", {}).items():
+        local_data[k] = v
+
+    with tempfile.NamedTemporaryFile(suffix=".plist", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+        plistlib.dump(local_data, tmp, fmt=plistlib.FMT_XML, sort_keys=True)
+    try:
+        subprocess.run(["defaults", "import", DOCK_DOMAIN, str(tmp_path)], check=True)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+    subprocess.run(["killall", "Dock"], check=False)
+    print(f"Imported {DOCK_CONFIG_FILE} ({len(apps)} app(s), {len(others)} other(s))")
+
+
+def _contains_sensitive_iina_value(val: Any) -> bool:
+    """Return True if an IINA preference value contains paths, URLs, emails, or timestamps."""
+    if isinstance(val, datetime.datetime):
+        return True
+    if isinstance(val, bytes):
+        return val.startswith(b"book") or b"/Users/" in val or b"Mobile Documents" in val
+    if isinstance(val, str):
+        low = val.lower()
+        return (
+            "@" in val
+            or "http://" in low
+            or "https://" in low
+            or "/Users/" in val
+            or "Mobile Documents" in val
+        )
+    if isinstance(val, list):
+        return any(_contains_sensitive_iina_value(item) for item in val)
+    if isinstance(val, dict):
+        return any(_contains_sensitive_iina_value(v) for v in val.values())
+    return False
+
+
+def is_iina_portable_key(key: str, val: Any) -> bool:
+    """Return True if an IINA plist key is safe and portable to back up."""
+    if key in IINA_SKIP_EXACT or key.startswith(IINA_SKIP_PREFIXES):
+        return False
+    low = key.lower()
+    if any(sub in low for sub in IINA_SENSITIVE_SUBSTRINGS):
+        return False
+    if _contains_sensitive_iina_value(val):
+        return False
+    return True
+
+
+def export_iina(plist_path: Path, input_conf_dir: Path) -> None:
+    """Export sanitized IINA preferences and custom keybindings to the dotfiles repo."""
+    data = load_domain_plist(IINA_DOMAIN, plist_path, HOME_DIR / IINA_REL_PLIST)
+    if data is None:
+        print(f"Skipped IINA (not found: {plist_path})")
+        return
+
+    exported = {k: v for k, v in data.items() if is_iina_portable_key(k, v)}
+    dst = REPO_DIR / IINA_REL_PLIST
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with dst.open("wb") as f:
+        plistlib.dump(exported, f, fmt=plistlib.FMT_XML, sort_keys=True)
+
+    conf_count = mirror_directory(input_conf_dir, REPO_DIR / IINA_INPUT_CONF_REL_DIR)
+    extra = f", {conf_count} input_conf file(s)" if conf_count else ""
+    print(f"Exported {IINA_REL_PLIST} ({len(exported)} setting(s){extra})")
+
+
+def import_iina(plist_path: Path, input_conf_dir: Path, force: bool) -> None:
+    """Restore IINA preferences and custom keybindings, preserving local window/history state."""
+    src = REPO_DIR / IINA_REL_PLIST
+    repo_input_conf = REPO_DIR / IINA_INPUT_CONF_REL_DIR
+    if not src.exists() and not repo_input_conf.exists():
+        return
+
+    check_process_not_running("^IINA$", "IINA", force)
+    imported_settings = 0
+    if src.exists():
+        with src.open("rb") as f:
+            exported = plistlib.load(f)
+        if plist_path.exists():
+            shutil.copy2(plist_path, plist_path.with_suffix(".plist.bak"))
+        local_data = load_domain_plist(IINA_DOMAIN, plist_path, HOME_DIR / IINA_REL_PLIST) or {}
+        local_data.update(exported)
+        with tempfile.NamedTemporaryFile(suffix=".plist", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+            plistlib.dump(local_data, tmp, fmt=plistlib.FMT_XML, sort_keys=True)
+        try:
+            subprocess.run(["defaults", "import", IINA_DOMAIN, str(tmp_path)], check=True)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        imported_settings = len(exported)
+
+    conf_count = 0
+    if repo_input_conf.exists():
+        conf_count = mirror_directory(repo_input_conf, input_conf_dir)
+
+    extra = f", {conf_count} input_conf file(s)" if conf_count else ""
+    print(f"Imported {IINA_DOMAIN} ({imported_settings} setting(s){extra})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sync macOS dotfiles, Homebrew Brewfile, Chrome settings, and VirtualDJ config."
+        description="Sync macOS dotfiles, Dock layout, Homebrew Brewfile, Chrome, IINA, SeeleSeek, and VirtualDJ config."
     )
     parser.add_argument(
         "--vdj-dir",
@@ -721,13 +1031,28 @@ def main() -> None:
         type=Path,
         default=Path(os.environ.get("SEELESEEK_PLIST", str(HOME_DIR / SEELESEEK_REL_PLIST))),
     )
+    parser.add_argument(
+        "--dock-plist",
+        type=Path,
+        default=Path(os.environ.get("DOCK_PLIST", str(HOME_DIR / DOCK_REL_PLIST))),
+    )
+    parser.add_argument(
+        "--iina-plist",
+        type=Path,
+        default=Path(os.environ.get("IINA_PLIST", str(HOME_DIR / IINA_REL_PLIST))),
+    )
+    parser.add_argument(
+        "--iina-input-conf-dir",
+        type=Path,
+        default=Path(os.environ.get("IINA_INPUT_CONF_DIR", str(HOME_DIR / IINA_INPUT_CONF_REL_DIR))),
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     for cmd_name in ("export", "push"):
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew"),
+            choices=("all", "vdj", "chrome", "seeleseek", "iina", "dock", "home", "brew"),
             default="all",
         )
         if cmd_name == "push":
@@ -737,7 +1062,7 @@ def main() -> None:
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "seeleseek", "home", "brew", "apps"),
+            choices=("all", "vdj", "chrome", "seeleseek", "iina", "dock", "home", "brew", "apps"),
             default="all",
         )
         p.add_argument("--force", action="store_true")
@@ -761,6 +1086,10 @@ def main() -> None:
             export_chrome(args.chrome_dir)
         if only in ("all", "seeleseek"):
             export_seeleseek(args.seeleseek_plist)
+        if only in ("all", "iina"):
+            export_iina(args.iina_plist, args.iina_input_conf_dir)
+        if only in ("all", "dock"):
+            export_dock(args.dock_plist)
         if args.command == "push":
             subprocess.run(["git", "-C", str(REPO_DIR), "add", "-A"], check=True)
             status = subprocess.run(
@@ -790,12 +1119,16 @@ def main() -> None:
             import_chrome(args.chrome_dir, args.force)
         if only in ("all", "seeleseek"):
             import_seeleseek(args.seeleseek_plist, args.force)
+        if only in ("all", "iina"):
+            import_iina(args.iina_plist, args.iina_input_conf_dir, args.force)
         macos_script = REPO_DIR / "macos.sh"
         if only == "all" and macos_script.exists():
             if args.macos:
                 subprocess.run(["bash", str(macos_script)], check=True)
             else:
                 print(f"macOS defaults script ready: run {macos_script} (or pass --macos)")
+        if only in ("all", "dock"):
+            import_dock(args.dock_plist)
 
 
 if __name__ == "__main__":

@@ -138,7 +138,7 @@
 		</skinWindows>
 		<skinPanels>barcounter, !videomixer, audiomixer, !scratchmixer, !mastermixer, !rightdeck2, rightdeck4, browser</skinPanels>
 		<skinTextzones />
-		<skinSplitState modified="yes">cover=0.150, sideview=0.60, folders=0.13, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
+		<skinSplitState modified="yes">cover=0.150, sideview=0.60, folders=0.098503, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
 		<skinRacks />
 	</skins>
 	<audio>
@@ -486,14 +486,14 @@
 		<autoDiscMarker>no</autoDiscMarker>
 		<sandboxSplitHeadphones>yes</sandboxSplitHeadphones>
 		<sandboxPreviewOnly>no</sandboxPreviewOnly>
-		<VDJScriptGlobalVariables>$colorscheme=0=0.00000, $4decks=0=1.00000, $waveformpos=0=1.00000, $4mixer=0=1.00000, $phrasecircle=0=1.00000, $4waveforms=0=0.00000, $spinner=1=2.00000, $cfassign=0=0.00000, $decklayout=0=0.00000, $pureblackdecktheme=0=3.00000</VDJScriptGlobalVariables>
+		<VDJScriptGlobalVariables>$colorscheme=0=0.00000, $4decks=0=1.00000, $waveformpos=0=1.00000, $4mixer=0=1.00000, $phrasecircle=0=1.00000, $4waveforms=0=0.00000, $spinner=1=2.00000, $cfassign=0=0.00000, $decklayout=0=0.00000, $pureblackdecktheme=0=3.00000, $pureblack_hide_info=0=1.00000, $pureblack_hide_split_buttons=0=1.00000, $pureblack_hide_master=0=1.00000, $pureblack_hide_cpu=0=1.00000, $pureblack_hide_battery=0=1.00000, $pureblack_hide_clock=0=1.00000</VDJScriptGlobalVariables>
 		<crashGuard>yes</crashGuard>
 		<crashReportLevel>0</crashReportLevel>
 		<poiEditorShowAll>no</poiEditorShowAll>
 		<poiEditorSnap>no</poiEditorSnap>
 		<database>1796479875</database>
 		<lastUsedBuild>9746</lastUsedBuild>
-		<lastUse modified="yes">1796597588</lastUse>
+		<lastUse modified="yes">1796654797</lastUse>
 		<timestamp>0</timestamp>
 		<guid>5c0a97b9-6654-4535-90bf-b709a5361efe</guid>
 		<guid2>dbe46712-a39a-4b0b-abd3-fa3d00001116</guid2>

@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "autohide": true,
+    "autohide-delay": 0.0,
+    "minimize-to-application": true,
+    "show-recents": false,
+    "tilesize": 57.0
+  },
+  "apps": [
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/Apps.app",
+      "label": "Apps"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/Safari.app",
+      "label": "Safari"
+    },
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/Music.app",
+      "label": "Music"
+    },
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/Mail.app",
+      "label": "Mail"
+    },
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/App Store.app",
+      "label": "App Store"
+    },
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/iPhone Mirroring.app",
+      "label": "iPhone Mirroring"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/Antigravity.app",
+      "label": "Antigravity"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/Gemini.app",
+      "label": "Gemini"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/Discord.app",
+      "label": "Discord"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/Telegram.app",
+      "label": "Telegram"
+    },
+    {
+      "type": "file-tile",
+      "path": "/Applications/VirtualDJ.app",
+      "label": "VirtualDJ"
+    },
+    {
+      "type": "file-tile",
+      "path": "/System/Applications/System Settings.app",
+      "label": "System Settings"
+    }
+  ],
+  "others": [
+    {
+      "type": "directory-tile",
+      "path": "~/Downloads",
+      "label": "Downloads",
+      "arrangement": 2,
+      "displayas": 0,
+      "showas": 1,
+      "preferreditemsize": -1
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PluginEnabled.io.iina.opensub</key>
+	<true/>
+	<key>PluginEnabled.io.iina.user-script</key>
+	<true/>
+	<key>PluginEnabled.io.iina.ytdl</key>
+	<true/>
+	<key>PluginOrder</key>
+	<array>
+		<string>io.iina.ytdl</string>
+		<string>io.iina.opensub</string>
+		<string>io.iina.user-script</string>
+	</array>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUScheduledCheckInterval</key>
+	<real>604800.0</real>
+	<key>SUSendProfileInfo</key>
+	<false/>
+	<key>actionAfterLaunch</key>
+	<integer>1</integer>
+	<key>compactUI</key>
+	<integer>1</integer>
+	<key>controlBarToolbarButtons</key>
+	<array>
+		<integer>5</integer>
+		<integer>2</integer>
+		<integer>3</integer>
+		<integer>0</integer>
+	</array>
+	<key>enableToneMappingTargetPeakOverride</key>
+	<false/>
+	<key>initialWindowSizePosition</key>
+	<string></string>
+	<key>oscPosition</key>
+	<integer>0</integer>
+	<key>pauseWhenOpen</key>
+	<integer>1</integer>
+	<key>quitWhenNoOpenedWindow</key>
+	<integer>1</integer>
+	<key>recordPlaybackHistory</key>
+	<integer>0</integer>
+	<key>secondarySubOverrideLevel</key>
+	<integer>2</integer>
+	<key>subOverrideLevel</key>
+	<integer>2</integer>
+	<key>subTextFont</key>
+	<string>HelveticaNeue-Medium</string>
+	<key>trackAllFilesInRecentOpenMenu</key>
+	<integer>0</integer>
+</dict>
+</plist>
