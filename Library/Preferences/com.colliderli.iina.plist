@@ -26,6 +26,10 @@
 	<integer>1</integer>
 	<key>compactUI</key>
 	<integer>1</integer>
+	<key>controlBarPositionHorizontal</key>
+	<real>0.5</real>
+	<key>controlBarPositionVertical</key>
+	<real>0.10022691908713693</real>
 	<key>controlBarToolbarButtons</key>
 	<array>
 		<integer>5</integer>
@@ -47,6 +51,8 @@
 	<integer>0</integer>
 	<key>secondarySubOverrideLevel</key>
 	<integer>2</integer>
+	<key>softVolume</key>
+	<real>100.0</real>
 	<key>subOverrideLevel</key>
 	<integer>2</integer>
 	<key>subTextFont</key>

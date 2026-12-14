@@ -8,6 +8,8 @@ brew "git-filter-repo"
 brew "mas"
 # Agent orchestration platform
 cask "antigravity"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
 # Voice and text chat software
 cask "discord"
 # Web browser
@@ -22,8 +24,12 @@ cask "iina"
 cask "mullvad-vpn"
 # Open-source application manager and system cleaner
 cask "puremac"
+# Disk space analyzer
+cask "radix"
 # Messaging app with a focus on speed and security
 cask "telegram"
+# Open-source BitTorrent client
+cask "transmission"
 # Open-source code editor
 cask "visual-studio-code"
 # Native desktop client for WhatsApp

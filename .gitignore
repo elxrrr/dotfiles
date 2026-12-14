@@ -10,3 +10,6 @@ Cookies*
 Login Data*
 Web Data*
 Local State
+
+.codex/*
+!.codex/AGENTS.md

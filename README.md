@@ -17,3 +17,7 @@ python3 sync.py restore --only apps --apps --force
 # Preview resolved download URLs without downloading or installing
 python3 sync.py restore --only apps --apps --force --dry-run
 ```
+
+## Codex workspace preference
+
+The home sync includes `~/.codex/AGENTS.md`. It asks Codex to keep work under `~/projects` so that build files stay out of iCloud Drive. The app can still create a default workspace for projectless chats. No other Codex files are included.

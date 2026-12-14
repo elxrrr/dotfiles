@@ -23,7 +23,7 @@ from typing import Any
 REPO_DIR = Path(__file__).resolve().parent
 HOME_DIR = Path.home()
 
-HOME_FILES = [".gitconfig", ".zprofile"]
+HOME_FILES = [".gitconfig", ".zprofile", ".codex/AGENTS.md"]
 
 VDJ_REL_DIR = Path("Library/Application Support/VirtualDJ")
 VDJ_SYNC_SUBDIRS = ["MyLists", "Mappers", "History", "Pads", "Sideview"]
@@ -320,7 +320,9 @@ def export_home() -> None:
     for name in HOME_FILES:
         src = HOME_DIR / name
         if src.exists():
-            shutil.copy2(src, REPO_DIR / name)
+            dst = REPO_DIR / name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
             print(f"Exported ~/{name}")
 
 
@@ -329,8 +331,9 @@ def import_home() -> None:
         src = REPO_DIR / name
         if src.exists():
             dst = HOME_DIR / name
+            dst.parent.mkdir(parents=True, exist_ok=True)
             if dst.exists():
-                shutil.copy2(dst, dst.with_name(f"{name}.bak"))
+                shutil.copy2(dst, dst.with_name(dst.name + ".bak"))
             shutil.copy2(src, dst)
             print(f"Imported ~/{name}")
 

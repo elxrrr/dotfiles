@@ -6,7 +6,7 @@
 		</setup>
 	</audioConfig>
 	<automation>
-		<autoBPMMatch>smart</autoBPMMatch>
+		<autoBPMMatch modified="yes">no</autoBPMMatch>
 		<autoPitchLock>no</autoPitchLock>
 		<autoGain>auto</autoGain>
 		<autoKey>yes</autoKey>
@@ -15,11 +15,11 @@
 		<smartPlayLimitPitchRange>yes</smartPlayLimitPitchRange>
 		<smartCue>no</smartCue>
 		<smartLoop>yes</smartLoop>
-		<autoBpmStabilizer>yes</autoBpmStabilizer>
-		<autoBpmStabilizerKeepBpmOnExit>yes</autoBpmStabilizerKeepBpmOnExit>
+		<autoBpmStabilizer modified="yes">no</autoBpmStabilizer>
+		<autoBpmStabilizerKeepBpmOnExit modified="yes">no</autoBpmStabilizerKeepBpmOnExit>
 		<autoBpmStabilizerMaxRange>20.0</autoBpmStabilizerMaxRange>
-		<quantizeLoop>no</quantizeLoop>
-		<quantizeSetCue>no</quantizeSetCue>
+		<quantizeLoop modified="yes">yes</quantizeLoop>
+		<quantizeSetCue modified="yes">yes</quantizeSetCue>
 		<quantizeScratch>no</quantizeScratch>
 		<globalQuantize>1 beat</globalQuantize>
 		<smartScratch>no</smartScratch>
@@ -32,7 +32,7 @@
 		<resetGainOnLoad>yes</resetGainOnLoad>
 		<autoHeadphones>always</autoHeadphones>
 		<pflOnSelect>yes</pflOnSelect>
-		<keyMatching>standard</keyMatching>
+		<keyMatching modified="yes">fuzzy full</keyMatching>
 	</automation>
 	<controls>
 		<playMode>play-pause</playMode>
@@ -42,7 +42,7 @@
 		<hotcueSavesLoop>yes</hotcueSavesLoop>
 		<loopBackMode>smart</loopBackMode>
 		<loopAutoMove>yes</loopAutoMove>
-		<loopDefault>4.0</loopDefault>
+		<loopDefault modified="yes">4.0, 16.0</loopDefault>
 		<loopRollDefault>0.250</loopRollDefault>
 		<beatjump>1.0</beatjump>
 		<keepPlayingPastEnd modified="yes">yes</keepPlayingPastEnd>
@@ -100,7 +100,7 @@
 		<showGridLines modified="yes">yes</showGridLines>
 		<showBpmChangesAbove>0.0</showBpmChangesAbove>
 		<beatCounterRange>16</beatCounterRange>
-		<rhythmZoom modified="yes">0.378750</rhythmZoom>
+		<rhythmZoom modified="yes">0.396249</rhythmZoom>
 		<scratchZoomVertical>0.250</scratchZoomVertical>
 		<rhythmZoomSaved>0.250</rhythmZoomSaved>
 		<scratchZoomSaved>0.250</scratchZoomSaved>
@@ -115,7 +115,7 @@
 		<skin6FxLayout>no</skin6FxLayout>
 		<vuMeter>Power</vuMeter>
 		<clockDisplay>24h</clockDisplay>
-		<dateFormat>yyyy/mm/dd</dateFormat>
+		<dateFormat modified="yes">dd/mm/yyyy</dateFormat>
 		<cueDisplay>name</cueDisplay>
 		<savedLoopDisplay>name</savedLoopDisplay>
 		<displayTime>left</displayTime>
@@ -136,7 +136,7 @@
 				<idx0 x="88" y="208" width="2880" height="2108" />
 			</window>
 		</skinWindows>
-		<skinPanels>barcounter, !videomixer, audiomixer, !scratchmixer, !mastermixer, !rightdeck2, rightdeck4, browser</skinPanels>
+		<skinPanels />
 		<skinTextzones />
 		<skinSplitState modified="yes">cover=0.150, sideview=0.60, folders=0.098503, info=(0.972455), effects=(1.0), ads=(0.919593)</skinSplitState>
 		<skinRacks />
@@ -153,7 +153,7 @@
 		<metronomeVolume>2.0</metronomeVolume>
 		<gainSliderIncludesAutoGain>yes</gainSliderIncludesAutoGain>
 		<faderCurve>0.50</faderCurve>
-		<zeroDB>Default</zeroDB>
+		<zeroDB modified="yes">-1dB</zeroDB>
 		<rampStartTime>0.0</rampStartTime>
 		<rampStopTime>0.0</rampStopTime>
 		<rampScratchTime>0.10</rampScratchTime>
@@ -161,7 +161,7 @@
 		<equalizerLowFrequency>200</equalizerLowFrequency>
 		<equalizerMidFrequency>1700</equalizerMidFrequency>
 		<equalizerHighFrequency>6500</equalizerHighFrequency>
-		<filterDefaultResonance>Default</filterDefaultResonance>
+		<filterDefaultResonance modified="yes">Strong</filterDefaultResonance>
 		<fxProcessing>Pre-fader</fxProcessing>
 	</audio>
 	<video>
@@ -295,7 +295,7 @@
 		<folderSearchOptions>mylists, localmusic, m3uplaylists, itunes, serato, rekordbox, traktor, spotify, filters, history</folderSearchOptions>
 		<folderSearchAdditionalListFolders />
 		<ContentUnlimitedWhenEmpty>yes</ContentUnlimitedWhenEmpty>
-		<OnlineCatalogsWhenEmpty>yes</OnlineCatalogsWhenEmpty>
+		<OnlineCatalogsWhenEmpty modified="yes">no</OnlineCatalogsWhenEmpty>
 		<ContentUnlimitedCatalogs />
 		<OnlineCatalogs />
 		<onlineCatalogsContentPreference>All</onlineCatalogsContentPreference>
@@ -303,8 +303,8 @@
 		<showVideo>no</showVideo>
 		<showKaraoke>no</showKaraoke>
 		<searchFields>7</searchFields>
-		<browserColumns modified="yes">file=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(rmix)=mix(100)|file(samp)=spla(4),spos(4),titl(88),sedi(4)|file(play)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|file(ai)=titl(20),arti(20),comm(60)|file(ask)=msg(60),from(20),askd(20)|file(virt)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(virt)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(play)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)</browserColumns>
-		<browserSort>file=Key;Track|file(samp)=Original Sort Order|file(ask)=Original Sort Order</browserSort>
+		<browserColumns modified="yes">file=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(rmix)=mix(100)|file(samp)=spla(4),spos(4),titl(88),sedi(4)|file(play)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|file(ai)=titl(20),arti(20),comm(60)|file(ask)=msg(60),from(20),askd(20)|file(virt)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(virt)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|side(play)=alba(3.5),arti(23),albu(18),trck(4.5),titl(32),leng(6.5),bpm(6.5),key(6)|file(hist)=titl(30),arti(30),mix(20),plti(20)</browserColumns>
+		<browserSort>file=Key;Track|file(samp)=Original Sort Order|file(ask)=Original Sort Order|file(hist)=Play Time</browserSort>
 		<browserGridColumns />
 		<infoviewColumns>alba,titl,arti,mix,year,albu,genr,bpm,key,leng,1see,Xply,play,comm,usr1,usr2</infoviewColumns>
 		<showHorizontalSideList>no</showHorizontalSideList>
@@ -312,9 +312,9 @@
 		<keepSortOrder>yes</keepSortOrder>
 		<rememberRecurse modified="yes">yes</rememberRecurse>
 		<browserSearchByFirstLetter>no</browserSearchByFirstLetter>
-		<lastSelectedFolder modified="yes">mylists:</lastSelectedFolder>
+		<lastSelectedFolder modified="yes">history:/2026-12-08.m3u</lastSelectedFolder>
 		<coverFlow>no</coverFlow>
-		<lastTrackListDate modified="yes">2026/12/06</lastTrackListDate>
+		<lastTrackListDate modified="yes">2026/12/11</lastTrackListDate>
 		<historyDelay>45</historyDelay>
 		<writeHistory>yes</writeHistory>
 		<prelistenVisible>yes</prelistenVisible>
@@ -337,9 +337,9 @@
 		<sideView modified="yes">mylists:/latest_171026.subfolders</sideView>
 		<gridView>no</gridView>
 		<gridViewMaxColumns>255</gridViewMaxColumns>
-		<triggerPadView>yes</triggerPadView>
+		<triggerPadView modified="yes">yes</triggerPadView>
 		<sideViewReco>remixes</sideViewReco>
-		<RemixesViewProvider>iDJPool</RemixesViewProvider>
+		<RemixesViewProvider modified="yes" />
 		<liveFeedbackProviders>Online</liveFeedbackProviders>
 		<logUnsuccessfulSearches>no</logUnsuccessfulSearches>
 		<shazam />
@@ -376,7 +376,7 @@
 		<getTitleFromTags>yes</getTitleFromTags>
 		<getRatingFromTags>no</getRatingFromTags>
 		<getCommentFromTags>yes</getCommentFromTags>
-		<getCuesFromTags>for new files</getCuesFromTags>
+		<getCuesFromTags modified="yes">no</getCuesFromTags>
 		<getTagFromZip>yes</getTagFromZip>
 		<getRemixWhenParsingFilenames>yes</getRemixWhenParsingFilenames>
 		<useKeyFromTag>no</useKeyFromTag>
@@ -404,7 +404,7 @@
 		<stayLoggedIn>yes</stayLoggedIn>
 		<dontLogin>no</dontLogin>
 		<oneTimeMsg>0</oneTimeMsg>
-		<checkUpdates modified="yes">no</checkUpdates>
+		<checkUpdates modified="yes">yes (silent)</checkUpdates>
 		<earlyAccessUpdates modified="yes">yes</earlyAccessUpdates>
 		<sendHistory modified="yes">no</sendHistory>
 		<sendAnonymousStats modified="yes">no</sendAnonymousStats>
@@ -440,13 +440,13 @@
 		<oscPort>0</oscPort>
 		<oscPortBack>0</oscPortBack>
 		<oscInitSubscribe />
-		<askTheDJMonitoring>folder</askTheDJMonitoring>
-		<askTheDJFrequency>5</askTheDJFrequency>
+		<askTheDJMonitoring modified="yes">off</askTheDJMonitoring>
+		<askTheDJFrequency modified="yes">0</askTheDJFrequency>
 	</internet>
 	<record>
 		<recordFile />
 		<recordFormat modified="yes">flac</recordFormat>
-		<recordQuality>mid</recordQuality>
+		<recordQuality modified="yes">high</recordQuality>
 		<recordAutoStart>no</recordAutoStart>
 		<recordWaitForSound>yes</recordWaitForSound>
 		<recordPauseOnSilence>no</recordPauseOnSilence>
@@ -493,7 +493,7 @@
 		<poiEditorSnap>no</poiEditorSnap>
 		<database>1796479875</database>
 		<lastUsedBuild>9746</lastUsedBuild>
-		<lastUse modified="yes">1796654797</lastUse>
+		<lastUse modified="yes">1797203399</lastUse>
 		<timestamp>0</timestamp>
 		<guid>5c0a97b9-6654-4535-90bf-b709a5361efe</guid>
 		<guid2>dbe46712-a39a-4b0b-abd3-fa3d00001116</guid2>
@@ -501,10 +501,10 @@
 		<colorPicker>auto</colorPicker>
 		<colorPickersystemCustom />
 		<lightShowProgram>Auto</lightShowProgram>
-		<settingPage modified="yes">Options</settingPage>
+		<settingPage modified="yes">Licenses</settingPage>
 		<showTutorials modified="yes">no</showTutorials>
 		<shopDemoMode>no</shopDemoMode>
-		<dontShowAgain>eqMode, MXTRCKGO-detected</dontShowAgain>
+		<dontShowAgain>eqMode, MXTRCKGO-detected, backLoop</dontShowAgain>
 		<autoUpdateFailedCount>0</autoUpdateFailedCount>
 		<autoUpdateFailedSvn>0</autoUpdateFailedSvn>
 		<autoUpdateFailedTime />
@@ -520,7 +520,7 @@
 		<databaseBackupLast modified="yes">1796479878</databaseBackupLast>
 		<databaseBackupLocation />
 		<watchFolders />
-		<fluidAnalysis>auto</fluidAnalysis>
+		<fluidAnalysis modified="yes">manual</fluidAnalysis>
 		<fluidRange>60-180</fluidRange>
 		<fluidSensitivity>30</fluidSensitivity>
 		<fluidDownbeatSensitivity>8</fluidDownbeatSensitivity>
@@ -533,7 +533,7 @@
 		<stemsFix />
 		<stemsSavedFolder />
 		<stemsFixExtra />
-		<stemsSpeed>0, 540</stemsSpeed>
+		<stemsSpeed>0, 543</stemsSpeed>
 		<skinUseLowPowerGPU>yes</skinUseLowPowerGPU>
 		<skinFPS>60</skinFPS>
 		<sampleRate>48000</sampleRate>
