@@ -10,8 +10,8 @@
 	<map value="SHIFT_CUE" action="goto_start" />
 	<map value="LED_CUE" action="pioneer_cue" />
 	<map value="SYNC" action="sync" />
-	<map value="LED_SYNC" action="pitch_reset ? blink : is_sync" />
-	<map value="SHIFT_SYNC" action="pitch_reset" />
+	<map value="LED_SYNC" action="action_deck 3 ? blink 500ms : action_deck 4 ? blink 500ms : is_sync" />
+	<map value="SHIFT_SYNC" action="invert_deck" />
 	<map value="LEVEL" action="gain" />
 	<map value="FILTER" action="var &apos;$eqlowmode&apos; ? eq_low : filter" />
 	<map value="PFL" action="pfl" />
