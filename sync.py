@@ -1065,7 +1065,7 @@ def main() -> None:
         p = sub.add_parser(cmd_name)
         p.add_argument(
             "--only",
-            choices=("all", "vdj", "chrome", "seeleseek", "iina", "dock", "home", "brew", "apps"),
+            choices=("all", "vdj", "chrome", "seeleseek", "iina", "dock", "home", "brew", "apps", "microsoft"),
             default="all",
         )
         p.add_argument("--force", action="store_true")
@@ -1124,6 +1124,11 @@ def main() -> None:
             import_seeleseek(args.seeleseek_plist, args.force)
         if only in ("all", "iina"):
             import_iina(args.iina_plist, args.iina_input_conf_dir, args.force)
+        if only == "microsoft" or (only == "all" and args.macos):
+            if args.dry_run:
+                print("Would set Microsoft AutoUpdate to manual and add ms-check and ms-update")
+            else:
+                subprocess.run([sys.executable, str(REPO_DIR / "microsoft/setup.py")], check=True)
         macos_script = REPO_DIR / "macos.sh"
         if only == "all" and macos_script.exists():
             if args.macos:
